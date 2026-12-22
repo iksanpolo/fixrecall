@@ -19,7 +19,7 @@ it('shows missing evidence instead of a successful empty timeline', async () => 
   show();
   fireEvent.click(await screen.findByRole('button',{name:/FR-1047/}));
   expect(screen.getByText('Trace unavailable')).toBeTruthy();
-  expect(screen.getByText('Review needed')).toBeTruthy();
+  expect(screen.getByText('Flagged at replay')).toBeTruthy();
 });
 it('compares revisions and separates confirmed exposure, verification, controls and after-correction examples', async () => {
   show();

@@ -26,7 +26,7 @@ export function Overview({snapshot, open, impact}: {snapshot: Snapshot; open: (i
       <ul className="ticket-list">{tickets.map(t => <li key={t.id}>
         <button className="ticket" type="button" onClick={() => open(t.id)}>
           <span><code>{t.id}</code><strong>{t.title}</strong></span><span className="ticket-context">{context(t)}<small>{t.revision ?? 'Revision unknown'}</small></span>
-          <span className="ticket-status"><Badge tone={t.usage === 'used' ? 'good' : t.usage === null ? 'warn' : 'neutral'}>{usage(t)}</Badge><small>{ticketTrace(t)}{t.reviewNeeded ? ' · Review needed' : ''}</small></span><span className="arrow" aria-hidden="true">↗</span>
+          <span className="ticket-status"><Badge tone={t.usage === 'used' ? 'good' : t.usage === null ? 'warn' : 'neutral'}>{usage(t)}</Badge><small>{ticketTrace(t)}{t.reviewNeeded ? ' · Flagged at replay' : ''}</small></span><span className="arrow" aria-hidden="true">↗</span>
         </button>
       </li>)}</ul>
     </section>}
@@ -38,7 +38,7 @@ export function Decision({snapshot, ticket: t, select}: {snapshot: Snapshot; tic
     <div className="toolbar"><label htmlFor="trace-ticket">Inspect ticket</label><select id="trace-ticket" value={t.id} onChange={e => select(e.target.value)}>{snapshot.tickets.map(t => <option key={t.id} value={t.id}>{t.id} · {t.title}</option>)}</select></div>
     <div className="inspect-grid">
       <section className="panel padded"><div className="eyebrow">TICKET / {t.id}</div><h2>{t.title}</h2>
-        <div className="badge-row"><Badge tone={t.outcome === 'accepted' ? 'good' : 'warn'}>{{accepted:'Accepted',rejected:'Rejected',held:'Held'}[t.outcome]}</Badge><Badge tone={t.reviewNeeded ? 'warn' : 'neutral'}>{t.reviewNeeded ? 'Review needed' : 'No review flagged'}</Badge></div>
+        <div className="badge-row"><Badge tone={t.outcome === 'accepted' ? 'good' : 'warn'}>{{accepted:'Accepted',rejected:'Rejected',held:'Held'}[t.outcome]}</Badge><Badge tone={t.reviewNeeded ? 'warn' : 'neutral'}>{t.reviewNeeded ? 'Flagged at replay' : 'No review flagged'}</Badge></div>
         <dl className="facts"><div><dt>Tenant</dt><dd>{snapshot.tenant.name}</dd></div><div><dt>Version / environment at reply</dt><dd>{context(t)}</dd></div><div><dt>Memory revision</dt><dd><code>{t.revision ?? 'Unknown'}</code></dd></div><div><dt>Reply usage</dt><dd>{usage(t)}</dd></div><div><dt>Risk threshold (margin)</dt><dd><code>{t.risk?.threshold ?? 'Not recorded'}</code></dd></div><div><dt>Observed margin</dt><dd><code>{t.risk?.margin ?? 'Not recorded'}</code></dd></div></dl>
         <h3>Decision reason</h3><p>{t.reason}</p><small className="muted">A retrieval margin is not a probability of correctness.</small>
       </section>

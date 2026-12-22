@@ -1,0 +1,58 @@
+{
+  "decisions": [
+    {
+      "ticket_id": "known",
+      "accepted": true,
+      "reason": "approved_exact_answer",
+      "version": "v2",
+      "environment": "cloud"
+    },
+    {
+      "ticket_id": "later",
+      "accepted": true,
+      "reason": "approved_exact_answer",
+      "version": "v2",
+      "environment": "cloud"
+    },
+    {
+      "ticket_id": "later",
+      "accepted": false,
+      "reason": "unsupported_or_stale_answer",
+      "version": "v2",
+      "environment": "cloud"
+    },
+    {
+      "ticket_id": "later",
+      "accepted": true,
+      "reason": "approved_exact_answer",
+      "version": "v2",
+      "environment": "cloud"
+    },
+    {
+      "ticket_id": "control",
+      "accepted": true,
+      "reason": "approved_exact_answer",
+      "version": "v2",
+      "environment": "onprem"
+    }
+  ],
+  "audit": {
+    "known": "affected",
+    "unknown": "verify"
+  },
+  "replies": {
+    "known": "used",
+    "unknown": null,
+    "later": "not_used"
+  },
+  "calls_across_contracts": {
+    "conversation_create": 19,
+    "datapack_create": 3,
+    "memory_add": 3,
+    "memory_promote": 3,
+    "context_search": 10,
+    "verified_rest_revocation": 1,
+    "datapack_delete": 3
+  },
+  "packs_cleaned": 3
+}

@@ -138,8 +138,8 @@ def build(path="demo.sqlite"):
     def reviews():
         with sqlite3.connect(path) as db:
             return {
-                row[0]: row[1]
-                for row in db.execute("SELECT ticket,outcome FROM demo_reviews")
+                row[0]: {"outcome": row[1], "reason": row[2]}
+                for row in db.execute("SELECT ticket,outcome,reason FROM demo_reviews")
             }
 
     @app.post("/api/reviews/{ticket}")

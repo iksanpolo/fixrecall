@@ -7,7 +7,10 @@ from typing import Literal
 
 
 def _finite(x):
-    return type(x) in (int, float) and isfinite(x)
+    try:
+        return type(x) in (int, float) and isfinite(x)
+    except OverflowError:
+        return False
 
 
 def _unit(x):
@@ -125,7 +128,14 @@ def drift_calibration(
         raise ValueError("Invalid time or effective sample size")
     # Scale to newest weight=1; Kish ESS and the relative penalty are scale-invariant.
     newest = max((r.timestamp for r in rows), default=now)
-    weights = [2 ** ((r.timestamp - newest) / half_life) for r in rows]
+    # Subtract in decimal so opposite extremes do not overflow before scaling.
+    weights = [
+        2.0
+        ** float(
+            (Decimal(str(r.timestamp)) - Decimal(str(newest))) / Decimal(str(half_life))
+        )
+        for r in rows
+    ]
     ess = fsum(weights) ** 2 / fsum(w * w for w in weights) if weights else 0.0
     thresholds = tuple(thresholds)
     return _calibrate(

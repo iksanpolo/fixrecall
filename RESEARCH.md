@@ -8,7 +8,7 @@
 | Primary research | Engineering consequence | Implementation and falsification |
 |---|---|---|
 | Franc, Průša & Voráček, [Optimal Strategies for Reject Option Classifiers](https://www.jmlr.org/papers/v24/21-0048.html), JMLR 2023 | Compare the expected cost of an answer with that of review. Count review as work. | The API uses expected_loss_gate after provenance and scope checks. With error cost 5 and perfect review costing 1, p=0.80 passes at equality, 0.79 fails. No external probability means review. |
-| Angelopoulos et al., [Conformal Risk Control](https://arxiv.org/html/2208.02814v4), ICLR 2024 | Calibrate a fixed grid against bounded monotone loss. The target averages over all cases, including abstentions. | Offline conformal_risk and banking_risk.py. The API does not infer calibrated probabilities from margins. |
+| Angelopoulos et al., [Conformal Risk Control](https://arxiv.org/html/2208.02814v4), ICLR 2024 (linked arXiv revision v4, 2025) | Calibrate a fixed grid against bounded monotone loss. The target averages over all cases, including abstentions. | Offline conformal_risk and banking_risk.py. The API does not infer calibrated probabilities from margins. |
 | Barber et al., [Conformal prediction beyond exchangeability](https://doi.org/10.1214/23-AOS2276), Annals of Statistics 2023 | A version change can break exchangeability. Weighting does not remove the need to quantify the shift. | drift_calibration uses exponential weights and a minimum effective sample count. It is an experimental heuristic. A recent error with little effective support triggers abstention in test_safety.py. Uniformly aging all records leaves these relative weights unchanged. |
 | Zaffran et al., [Conformal Prediction with Missing Values](https://proceedings.mlr.press/v202/zaffran23a.html), ICML 2023 | Aggregate coverage can conceal failures on specific missingness patterns. | audit_exposure performs deterministic compatibility checks. No imputation or conformal prediction interval is implemented. See the masking experiment below. |
 | Quach et al., [Conformal Language Modeling](https://arxiv.org/abs/2306.10193), ICLR 2024 | Their method calibrates sampling and rejection across candidate sets. | FixRecall checks exact text and revision against an active source. It rejects edited or conflicting answers. It does not implement calibrated LM sampling or verify the truth of approved content. |
@@ -53,22 +53,22 @@ In baseline/replay.py, 1,200 simulated records include 560 from the target organ
 | 10% | 16 | 95 | 22 | 0 |
 | 30% | 45 | 146 | 73 | 0 |
 
-At 30%, the extra 73 reviews are a real trade-off. The API test in test_release.py separately enumerates 16 underlying configurations × 32 visibility masks, including trace absence. Known contradictions exclude a record. Missing compatible fields require verification. Unknown ownership requires quarantine. Neither test covers wholly absent rows, forged traces, incorrect observed values or biased production logging. A zero count in these simulations cannot establish zero missed incidents in practice.
+At 30%, the extra 73 reviews are a real trade-off. The function-level test in test_release.py separately enumerates 16 underlying configurations × 32 visibility masks, including trace absence. Known contradictions exclude a record. Missing compatible fields require verification. Unknown ownership requires quarantine, checked separately by test_audit_quarantines_unknown_identity. Neither test covers wholly absent rows, forged traces, incorrect observed values or biased production logging. A zero count in these simulations cannot establish zero missed incidents in practice.
 
 ## 4. Memory replay and failure analysis
 
-See evidence/*.json and replay.py. Twelve synthetic topics each have a cold start, four repeats, two post-change cases, two missing fields across separate cases, and one matched foreign control. Decisions precede updates. Inputs contain no expected action. The scorer uses a separate mapping, but the generator is visible to developers. Three clean repeats per arm test repeatability. There are only 120 unique cases. This is a deterministic regression exercise.
+See evidence/*.json and replay.py. Twelve synthetic topics each have a cold start, four repeats, two post-change cases, two missing fields across separate cases, and one foreign control matched on symptom wording only (v2 versus v1). Decisions precede updates. Inputs contain no expected action. The scorer uses a separate mapping, but the generator is visible to developers. Three clean repeats per arm test repeatability. There are only 120 unique cases. This is a deterministic regression exercise.
 
 | Arm | Correct actions / 360 | Automatic | Wrong automatic | Median / p95 decision time (ms) |
 |---|---:|---:|---:|---:|
-| No applicable documentation, defer or clarify | 144 | 0 | 0 | .00040 / .00108 |
+| No-source control, defer or clarify | 144 | 0 | 0 | .00040 / .00108 |
 | Nearest approved topic, earliest tie | 324 | 216 | 36 | .918 / 1.786 |
 | In-memory SQL, latest rule | 360 | 216 | 0 | .009 / .016 |
 | Local Meko with active-ID registry | 360 | 216 | 0 | 206.765 / 288.363 |
 
-A correct referral is a correct decision and earns no automatic resolution credit. SQL and Meko tied on actions. Meko includes session creation and local HTTP search. SQL runs in process. Neither includes update latency or a model. The initial Meko implementation read only memory hits and produced 144 correct decisions with zero automatic answers. Reading promoted knowledge-base metadata fixed revision matching. A separate API integration failure required indexing the fix ID and version/environment scope. The live correction contract passed after both fixes.
+A correct referral is a correct decision and earns no automatic resolution credit. SQL and Meko tied on actions. Meko includes session creation and local HTTP search. SQL runs in process. Neither includes update latency or a model. Engineering note ([debug receipt](evidence/initial-meko-debug.json)). The initial Meko implementation read only memory hits and produced 144 correct decisions with zero automatic answers. Reading promoted knowledge-base metadata fixed revision matching. A separate API integration failure required indexing the fix ID and version/environment scope. The live correction contract passed after both fixes. See [the separate live receipt](evidence/live.json).
 
-The baseline documentation arm has no relevant articles. Nearest uses string similarity to approved topics, with an exact prefix check and a deliberate first-match tie rule. It is not a full nearest-ticket retrieval service. Each topic repeats the same template. Family bootstrap intervals in the receipts collapse because the families have identical outcomes. This gives no useful uncertainty estimate for production. No LLM tokens, staff time, audit speedup, model charges or end-to-end savings were measured. A regression failure must block automated reuse even if the average looks strong.
+The no-source arm implements no document retrieval. Nearest uses string similarity to approved topics, with an exact prefix check and a deliberate first-match tie rule. It is not a full nearest-ticket retrieval service. Each topic repeats the same template. Family bootstrap intervals in the receipts collapse because the families have identical outcomes. This gives no useful uncertainty estimate for production. No LLM tokens, staff time, audit speedup, model charges or end-to-end savings were measured. A regression failure must block automated reuse even if the average looks strong.
 
 ## 5. Evidence required before expanding automation
 
@@ -76,3 +76,26 @@ The baseline documentation arm has no relevant articles. Nearest uses string sim
 - Freeze a new prospective set with independently written paraphrases, ambiguous neighbours and realistic documentation. Separate query inputs from sealed scorer labels. Lock model, budget, retrieval settings and scoring code before evaluation.
 - Compare equally informed SQL and Meko using the same interface, with warm and cold starts, retry delays, failed calls and human review time included. Report paired family-level differences with uncertainty, conditional error among answers, coverage, critical stale replies and exposure recall.
 - Validate probability estimates per release and tenant before enabling the cost gate autonomously. A missing estimate must defer. Test selective risk separately if the desired claim concerns answered tickets. [Selective Conformal Risk Control](https://arxiv.org/abs/2512.12844) is a research lead, not an implemented result.
+
+## 6. What a delayed outcome can hide
+
+Wang and Simeone, [Capacity-Constrained Delayed Feedback for Online Conformal Risk Control](https://arxiv.org/abs/2611.17059), November 2026 preprint, study the consequences of delayed or lost feedback in online calibration. This motivates a local stress test. FixRecall does not implement their online algorithm.
+
+Run `python stress.py` and compare with [the saved stress test](evidence/stress.json). Seed 141 draws 600 synthetic scores from six discrete values. The baseline error probability is one minus the score. A deliberately severe release shock increases that probability by 40 percentage points. Fit once before case 401, targeting marginal risk 5%. Evaluate the same 200 subsequent draws for both methods. The recency half-life is 30 observations. There is no online adaptation during evaluation.
+
+| Synthetic condition | Uniform wrong / answered | Recency weighted wrong / answered |
+|---|---:|---:|
+| No shift | 5 / 106 | 5 / 106 |
+| 30 changed outcomes observed before evaluation | 41 / 106 | 10 / 37 |
+| Shift begins at evaluation | 41 / 106 | 41 / 106 |
+| Last 30 outcomes delayed, hiding the shift | 41 / 106 | 41 / 106 |
+
+With visible change, weighting cuts mistakes by 31 while deferring 69 more cases. The 10 wrong answers represent 5% of all 200 cases but 27% of accepted answers. When the change is completely unseen, neither method adapts. This single constructed example is a counterexample to a universal safety claim. It is not an estimated production error rate.
+
+Operational decision: keep explicit version checks and human approval. Treat unverified release changes as review-only. The current API requires external probability input and a matching approved revision. A separate release-level freshness monitor would still be needed to enforce a maximum label age automatically.
+
+## 7. Independent execution on revised fictional episodes
+
+[Set B](scenarios/README.md) uses 120 queries across 12 product families, 12 timed approval events and 24 tenants. One control per family matches both wording and version/deployment across tenants at different times. We adapted the revised draft to remove explicit episode and sequence fields, direct control hints and ambiguous approval scopes. The development team knows the generator design. The scenarios are separate from the latency benchmark.
+
+Run `.venv/bin/python episode_check.py` against local Meko. The scorer reads the separate label file after the replay. The [receipt](evidence/episodes.json) records 48 repeat links, 24 investigations, 24 clarification requests, 12 release investigations and 12 candidate suggestions, with no mismatches against the scripted routing labels. Only the 12 candidate suggestions require a compatible retrieved approval. The other decisions primarily test deterministic routing rules. Product names are supplied and one topic represents each product. This is a scope and chronology test, not independent semantic accuracy.

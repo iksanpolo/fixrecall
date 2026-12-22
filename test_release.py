@@ -1,5 +1,5 @@
 import pytest
-from fastapi.testclient import TestClient
+from backend.tests.test_api import TestClient
 from demo import build, evidence
 from replay import fixture, run, summarize
 
@@ -47,7 +47,9 @@ def test_review(tmp_path):
     assert client.post("/api/reviews/FR-1060", json=payload).status_code == 404
     assert client.post(url, json=payload).status_code == 200
     assert client.post(url, json=payload).status_code == 409
-    assert TestClient(build(db)).get("/api/reviews").json() == {"FR-1012": "escalate"}
+    assert TestClient(build(db)).get("/api/reviews").json() == {
+        "FR-1012": {"outcome": "escalate", "reason": "Missing trace"}
+    }
 
 
 def test_api_matches_ui_contract():
@@ -80,6 +82,14 @@ def test_every_mask_of_correct_historical_logs():
                 usage=u,
                 has_trace=mask[-1],
             )
+            compatible = all(
+                not known or actual == wanted
+                for known, actual, wanted in zip(mask, truth, target)
+            )
+            expected = (
+                "excluded" if not compatible else "affected" if all(mask) else "verify"
+            )
+            assert result.classification == expected
             if truth == target:
                 assert result.classification in {"affected", "verify"}
             if result.classification == "affected":
@@ -104,3 +114,53 @@ def test_local_assets(tmp_path):
         assert response.status_code == 200
         if name.endswith(".js"):
             assert "/api/snapshot" in response.text
+
+
+def test_shift_receipt():
+    import json
+    from stress import experiment
+    from demo import ROOT
+
+    result = experiment()
+    assert result == json.loads((ROOT / "evidence/stress.json").read_text())
+    assert result["label_delay"]["recent"] == result["unobserved_shift"]["recent"]
+    assert (
+        result["visible_shift"]["recent"]["auto"] < result["steady"]["recent"]["auto"]
+    )
+
+
+def test_episode_set_separation_and_controls():
+    from episode_check import read
+    from collections import Counter
+
+    queries, events, gold = map(read, ["queries", "approvals", "scoring"])
+    assert len(queries) == len(gold) == 120 and len(events) == 12
+    assert len(set(q["at"] for q in queries + events)) == 132
+    assert len(set(q["id"] for q in queries)) == 120
+    assert set(q["id"] for q in queries) == set(g["id"] for g in gold)
+    assert all(
+        set(q)
+        == {
+            "id",
+            "synthetic",
+            "at",
+            "tenant",
+            "product",
+            "message",
+            "version",
+            "deployment",
+        }
+        for q in queries
+    )
+    assert Counter(Counter(g["family"] for g in gold).values()) == {10: 12}
+    assert len(set(q["tenant"] for q in queries)) == 24
+    for event in events:
+        episode = [x for x in queries if x["product"] == event["product"]]
+        assert len(episode) == 10 and episode[4]["at"] < event["at"] < episode[5]["at"]
+        assert all(q["tenant"] == event["tenant"] for q in episode[:9])
+        assert episode[9]["tenant"] != event["tenant"]
+        assert all(
+            episode[1][k] == episode[9][k] for k in ["version", "deployment", "message"]
+        )
+        assert sum(not q["version"] or not q["deployment"] for q in episode) == 2
+        assert all(event["answer"] not in q["message"] for q in episode)

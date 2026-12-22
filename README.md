@@ -23,7 +23,7 @@ Open [the workbench](http://127.0.0.1:8042). Omit the flag to install, build and
 
 ### Live checks
 
-Use a local test instance of Meko with the CLI on PATH, serving on loopback port 7777. The scripts read the local CLI credential without printing it. They create disposable test packs, revoke synthetic promotions, then remove the packs they created. Service conversation metadata may persist. Use a dedicated test environment. The replay overwrites local evidence files, so run in a fresh copy for comparison.
+Use a local test instance of Meko with the CLI on PATH, serving on loopback port 7777. The scripts read the local CLI credential without printing it. They create disposable test packs, revoke synthetic promotions, then remove the packs they created. Service conversation metadata may persist. Use a dedicated test environment. Both checks overwrite local evidence files, so run in a fresh copy for comparison.
 
 ```bash
 .venv/bin/python live_check.py
@@ -39,4 +39,6 @@ For an offline comparison run `.venv/bin/python replay.py docs nearest sql`. The
 3. Confirmation rechecks the source. Publishing a correction withdraws the old revision locally and creates a durable synchronization job in the same transaction. A caller advances it via the sync endpoint. Uncertain writes require reconciliation.
 4. A separate local display projects the saved CSV export case from the first Meko run. Its reply usage and missing trace are simulated. The dashboard does not write to live tenants or publish an approval.
 
-SQLite is the tested database. PostgreSQL, a continuously running sync worker, production authentication, free-form generation, a sealed SaaS holdout and a recorded pitch remain outside this candidate. A Starlette warning about the HTTP test client is outstanding. No speed, token or cost advantage over SQL is claimed.
+SQLite is the tested database. PostgreSQL, a continuously running sync worker, production authentication, free-form generation, a sealed SaaS holdout and a recorded pitch remain outside this candidate. No speed, token or cost advantage over SQL is claimed.
+
+The independent second fixture is described in [scenarios](scenarios/README.md). Run `.venv/bin/python episode_check.py` with local Meko to recreate its routing receipt. Run `.venv/bin/python stress.py` offline to inspect the release-shift counterexample. For the first replay, the docs identifier means a no-source control. The source archive includes no real ticket histories.

@@ -118,7 +118,7 @@ class Packs:
             {"id": (h.get("metadata_filters") or {}).get("memory_id")}
             for h in hits.get("knowledge_base") or []
         ]
-        if t == "Birch" and (
+        if all(owner != t for owner, _ in self.index.values()) and (
             items
             or hits.get("knowledge_base")
             or (hits.get("conversation") or {}).get("hits")

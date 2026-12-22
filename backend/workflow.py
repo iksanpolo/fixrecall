@@ -7,6 +7,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 
 from .contracts import (
+    Tenant,
     CandidateSearch,
     CandidateSource,
     DecisionTrace,
@@ -396,7 +397,36 @@ class Workflow:
         with self.storage.transaction() as db:
             return _trace(db, tenant_id, trace_id)
 
+    @staticmethod
+    def _scope_ids(db, ticket):
+        return frozenset(
+            r[0]
+            for r in db.execute(
+                "SELECT revision_id FROM revisions WHERE tenant_id=? AND version=? AND environment=? AND status='active'",
+                (ticket["tenant_id"], ticket["version"], ticket["environment"]),
+            )
+        )
+
     def record_reply(self, tenant_id, ticket_id, body):
+        # Never wait for remote retrieval while holding the SQL write lock.
+        scope = hits = None
+        if body.usage == "used":
+            with self.storage.transaction() as db:
+                ticket = _ticket(db, tenant_id, ticket_id)
+                if not db.execute(
+                    "SELECT 1 FROM replies WHERE tenant_id=? AND reply_id=?",
+                    (tenant_id, body.reply_id),
+                ).fetchone():
+                    tenant = Tenant(
+                        **db.execute(
+                            "SELECT * FROM tenants WHERE tenant_id=?", (tenant_id,)
+                        ).fetchone()
+                    )
+                    scope = self._scope_ids(db, ticket)
+            if scope is not None:
+                ticket, hits, failure = self._search_ticket(tenant, ticket_id)
+                if failure:
+                    hits = set()
         with self.storage.transaction(write=True) as db:
             _ticket(db, tenant_id, ticket_id)
             prior = db.execute(
@@ -434,6 +464,21 @@ class Workflow:
                     raise HTTPException(
                         409,
                         "Current accepted trace and exact confirmed answer required",
+                    )
+                if (
+                    scope is None
+                    or scope != self._scope_ids(db, ticket)
+                    or body.revision_id not in hits
+                ):
+                    raise HTTPException(
+                        409, "Evidence unavailable or changed. Review again."
+                    )
+                if any(
+                    r["answer"] != trace.answer
+                    for r in self._eligible(db, ticket, hits)
+                ):
+                    raise HTTPException(
+                        409, "Conflicting current sources. Review again."
                     )
             elif body.confirmed_answer is not None:
                 raise HTTPException(422, "Confirmed answer requires usage=used")

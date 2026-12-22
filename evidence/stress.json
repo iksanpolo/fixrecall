@@ -1,0 +1,74 @@
+{
+  "steady": {
+    "uniform": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 5,
+      "conditional": 0.04716981132075472,
+      "marginal": 0.025
+    },
+    "recent": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 5,
+      "conditional": 0.04716981132075472,
+      "marginal": 0.025
+    }
+  },
+  "visible_shift": {
+    "uniform": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 41,
+      "conditional": 0.3867924528301887,
+      "marginal": 0.205
+    },
+    "recent": {
+      "threshold": 0.99,
+      "n": 200,
+      "auto": 37,
+      "wrong": 10,
+      "conditional": 0.2702702702702703,
+      "marginal": 0.05
+    }
+  },
+  "unobserved_shift": {
+    "uniform": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 41,
+      "conditional": 0.3867924528301887,
+      "marginal": 0.205
+    },
+    "recent": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 41,
+      "conditional": 0.3867924528301887,
+      "marginal": 0.205
+    }
+  },
+  "label_delay": {
+    "uniform": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 41,
+      "conditional": 0.3867924528301887,
+      "marginal": 0.205
+    },
+    "recent": {
+      "threshold": 0.9,
+      "n": 200,
+      "auto": 106,
+      "wrong": 41,
+      "conditional": 0.3867924528301887,
+      "marginal": 0.205
+    }
+  }
+}
