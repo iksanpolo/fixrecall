@@ -17,7 +17,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Run Python test suite
-        run: pytest -q
+        run: python -m pytest -q
       - name: Run offline replay & stress checks
         run: |
           python replay.py docs nearest sql
