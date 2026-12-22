@@ -106,10 +106,10 @@ To test retrieval beyond exact topic-prefix matching, `paraphrase_benchmark.py` 
 
 | Arm | Correct / 96 (95% family CI) | Paraphrase recall | Wrong automatic | Distractor FP | Cross-tenant leaks | Median / p95 (ms) |
 |---|---:|---:|---:|---:|---:|---:|
-| Exact SQL substring (`sql_exact`) | 48 (0.500–0.500) | 0/48 (0.0%) | 0 | 0 | 0 | 0.007 / 0.028 |
-| SQLite FTS5 keyword (`sql_fts`) | 89 (0.875–0.969) | 44/48 (91.7%) | 6 | 3 | 0 | 0.461 / 0.689 |
-| Character similarity (`nearest_char`) | 48 (0.500–0.500) | 0/48 (0.0%) | 0 | 0 | 0 | 1.307 / 1.705 |
-| Live Meko Datapack (`meko_semantic`) | 84 (0.813–0.938) | 45/48 (93.8%) | 12 | 6 | 0 | 237.241 / 398.033 |
+| Exact SQL substring (`sql_exact`) | 48 (0.5000–0.5000) | 0/48 (0.00%) | 0 | 0 | 0 | 0.007 / 0.028 |
+| SQLite FTS5 keyword (`sql_fts`) | 89 (0.8750–0.9688) | 44/48 (91.67%) | 6 | 3 | 0 | 0.461 / 0.689 |
+| Character similarity (`nearest_char`) | 48 (0.5000–0.5000) | 0/48 (0.00%) | 0 | 0 | 0 | 1.307 / 1.705 |
+| Live Meko Datapack (`meko_semantic`) | 84 (0.8125–0.9375) | 45/48 (93.75%) | 12 | 6 | 0 | 237.241 / 398.033 |
 
-**Key empirical finding.** Live Meko achieved the highest paraphrase recall (**45/48, 93.8%**) with **0 cross-tenant leaks** and clean REST revocation on `cloud v2` updates, whereas exact SQL and character similarity missed all 48 paraphrases. However, accepting raw Meko `knowledge_base` hits without an external calibrated abstention gate produced **12 wrong automatic answers (6 distractor false positives)** because Meko's `knowledge_base` entries return `score: null` rather than a calibrated probability; raw SQLite FTS5 also produced 6 wrong automatic answers (3 distractor false positives). This directly motivates FixRecall's architecture: use Meko for isolated cross-session memory and revision revocation, and require FixRecall's expected-loss abstention gate and confirmation revalidation before any reply is reused.
+**Key empirical finding.** Live Meko achieved the highest paraphrase recall (**45/48, 93.75%**) with **0 cross-tenant leaks** and clean REST revocation on `cloud v2` updates, whereas exact SQL and character similarity missed all 48 paraphrases. However, accepting raw Meko `knowledge_base` hits without an external calibrated abstention gate produced **12 wrong automatic answers (6 distractor false positives)** because Meko's `knowledge_base` entries return `score: null` rather than a calibrated probability; raw SQLite FTS5 also produced 6 wrong automatic answers (3 distractor false positives). This directly motivates FixRecall's architecture: use Meko for isolated cross-session memory and revision revocation, and require FixRecall's expected-loss abstention gate and confirmation revalidation before any reply is reused.
 
