@@ -1,0 +1,250 @@
+{
+  "tenant_id": "Aster",
+  "tenant_name": "Aster \u00b7 synthetic replay",
+  "tickets": [
+    {
+      "ticket_id": "FR-1036",
+      "title": "CSV export timeout after refresh",
+      "version_at_reply": "v2",
+      "environment_at_reply": "cloud",
+      "memory_revision": "rev-01",
+      "usage": "used",
+      "phase": "before",
+      "outcome": "accepted",
+      "reason": "split by month \u00b7 confirmed use in corrected scope",
+      "review_needed": true,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-36",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout after refresh"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "split by month"
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "used"
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "FR-1048",
+      "title": "CSV export timeout since Friday",
+      "version_at_reply": "v2",
+      "environment_at_reply": "local",
+      "memory_revision": "rev-01",
+      "usage": "used",
+      "phase": "before",
+      "outcome": "accepted",
+      "reason": "split by month \u00b7 different environment",
+      "review_needed": false,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-48",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout since Friday"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "split by month"
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "used"
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "FR-1024",
+      "title": "CSV export timeout on large accounts",
+      "version_at_reply": "v1",
+      "environment_at_reply": "local",
+      "memory_revision": "rev-01",
+      "usage": "viewed",
+      "phase": "before",
+      "outcome": "rejected",
+      "reason": "split by month \u00b7 different version",
+      "review_needed": false,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-24",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout on large accounts"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "split by month"
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "viewed"
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "FR-1012",
+      "title": "CSV export timeout again today",
+      "version_at_reply": null,
+      "environment_at_reply": "cloud",
+      "memory_revision": "rev-01",
+      "usage": null,
+      "phase": "before",
+      "outcome": "held",
+      "reason": "Usage log and version unavailable. Verify manually.",
+      "review_needed": true,
+      "risk": null,
+      "trace": null
+    },
+    {
+      "ticket_id": "FR-1060",
+      "title": "CSV export timeout after upgrade",
+      "version_at_reply": "v2",
+      "environment_at_reply": "cloud",
+      "memory_revision": "rev-02",
+      "usage": "used",
+      "phase": "after",
+      "outcome": "accepted",
+      "reason": "queue a background export \u00b7 different revision",
+      "review_needed": false,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-60",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout after upgrade"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "queue a background export"
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "used"
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "FR-1072",
+      "title": "CSV export timeout on a new account",
+      "version_at_reply": "v2",
+      "environment_at_reply": "local",
+      "memory_revision": "rev-02",
+      "usage": "used",
+      "phase": "after",
+      "outcome": "accepted",
+      "reason": "split by month \u00b7 different revision",
+      "review_needed": false,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-72",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout on a new account"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "split by month"
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "used"
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "FR-1084",
+      "title": "CSV export timeout on this project",
+      "version_at_reply": null,
+      "environment_at_reply": "cloud",
+      "memory_revision": null,
+      "usage": null,
+      "phase": "after",
+      "outcome": "held",
+      "reason": "Ask for the missing version or environment. \u00b7 different revision",
+      "review_needed": true,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-84",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout on this project"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "Ask for the missing version or environment."
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "No reply sent"
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "FR-1096",
+      "title": "CSV export timeout for my team",
+      "version_at_reply": "v2",
+      "environment_at_reply": null,
+      "memory_revision": null,
+      "usage": null,
+      "phase": "after",
+      "outcome": "held",
+      "reason": "Ask for the missing version or environment. \u00b7 different revision",
+      "review_needed": true,
+      "risk": null,
+      "trace": {
+        "trace_id": "REPLAY-96",
+        "completeness": "complete",
+        "steps": [
+          {
+            "label": "Synthetic ticket",
+            "detail": "CSV export timeout for my team"
+          },
+          {
+            "label": "Meko replay \u00b7 first run",
+            "detail": "Ask for the missing version or environment."
+          },
+          {
+            "label": "Simulated reply",
+            "detail": "No reply sent"
+          }
+        ]
+      }
+    }
+  ],
+  "correction": {
+    "correction_id": "COR-01",
+    "from_revision": "rev-01",
+    "to_revision": "rev-02",
+    "previous": "split by month",
+    "replacement": "queue a background export",
+    "version": "v2",
+    "environment": "cloud",
+    "reason": "Cloud v2 supports background jobs. Local installations keep monthly batches.",
+    "evidence": "Synthetic engineering event following FR-1048",
+    "reviewer": "Demo engineer",
+    "state": "approved"
+  }
+}

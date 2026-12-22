@@ -1,0 +1,13 @@
+505 risk checks, 27 audit state checks passed
+0 1 560 487 0
+0 v!='1' and h!='local' 151 78 0
+0 v='2' and h='cloud' and u='use' 73 0 0
+0 v!='1' and h!='local' and u!='view' 73 0 0
+0.1 1 560 487 0
+0.1 v!='1' and h!='local' 181 108 0
+0.1 v='2' and h='cloud' and u='use' 57 0 16
+0.1 v!='1' and h!='local' and u!='view' 95 22 0
+0.3 1 560 487 0
+0.3 v!='1' and h!='local' 240 167 0
+0.3 v='2' and h='cloud' and u='use' 28 0 45
+0.3 v!='1' and h!='local' and u!='view' 146 73 0

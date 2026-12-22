@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+*.pyc
+*.sqlite*
+.pytest_cache/
+.ruff_cache/
+.env*
+!frontend/.env.production
+node_modules/
+dist/
+baseline/*.csv
+baseline/*.new

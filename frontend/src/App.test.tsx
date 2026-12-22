@@ -1,0 +1,50 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { App } from './App';
+import { demo } from './fixtures';
+
+afterEach(cleanup);
+const show = () => render(<App client={{load: async () => demo}} />);
+
+it('opens the selected ticket trace and distinguishes viewed from used', async () => {
+  show();
+  fireEvent.click(await screen.findByRole('button', {name:/FR-1049/}));
+  expect(screen.getByRole('heading',{name:'Decision Trace'})).toBeTruthy();
+  expect(screen.getByText('Viewed only')).toBeTruthy();
+  expect(screen.getByText('Rejected')).toBeTruthy();
+  expect(screen.getByText('0.101')).toBeTruthy();
+});
+it('shows missing evidence instead of a successful empty timeline', async () => {
+  show();
+  fireEvent.click(await screen.findByRole('button',{name:/FR-1047/}));
+  expect(screen.getByText('Trace unavailable')).toBeTruthy();
+  expect(screen.getByText('Review needed')).toBeTruthy();
+});
+it('compares revisions and separates confirmed exposure, verification, controls and after-correction examples', async () => {
+  show();
+  fireEvent.click(await screen.findByRole('button',{name:'Correction Review'}));
+  expect(await screen.findByText(demo.correction!.replacement)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Open impact map'}));
+  for (const [name, id] of [['Confirmed affected','FR-1042'],['Needs verification','FR-1047'],['Excluded','FR-1038'],['After correction','FR-1056']]) {
+    expect(within(screen.getByRole('region',{name})).getByRole('button',{name:new RegExp(id)})).toBeTruthy();
+  }
+});
+it('shows loading, retries after a safe error, and handles an empty workspace', async () => {
+  const load = vi.fn().mockRejectedValueOnce(new Error('private diagnostic')).mockResolvedValueOnce({...demo,tickets:[],correction:null});
+  render(<App client={{load}} />);
+  expect(screen.getByRole('status').textContent).toContain('Loading workspace');
+  expect((await screen.findByRole('alert')).textContent).not.toContain('private diagnostic');
+  fireEvent.click(screen.getByRole('button',{name:'Retry'}));
+  expect(await screen.findByText('No tickets yet')).toBeTruthy();
+  expect(load).toHaveBeenCalledTimes(2);
+});
+
+it('does not present a pending correction as active', async () => {
+  const correction = {...demo.correction!, state:'pending' as const};
+  render(<App client={{load: async () => ({...demo, correction})}} />);
+  expect(await screen.findByText('Pending review')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:/Explore correction impact/}));
+  expect(screen.getByText('Correction is not active')).toBeTruthy();
+  expect(screen.queryByRole('region',{name:'Confirmed affected'})).toBeNull();
+});

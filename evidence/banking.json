@@ -1,0 +1,42 @@
+[
+  {
+    "target": 0.01,
+    "threshold": 0.147,
+    "criterion": 0.009995002498750625,
+    "total": 3080,
+    "automatic": 1265,
+    "wrong": 32,
+    "marginal": 0.01038961038961039,
+    "conditional": 0.025296442687747035
+  },
+  {
+    "target": 0.025,
+    "threshold": 0.101,
+    "criterion": 0.02448775612193903,
+    "total": 3080,
+    "automatic": 1722,
+    "wrong": 72,
+    "marginal": 0.023376623376623377,
+    "conditional": 0.041811846689895474
+  },
+  {
+    "target": 0.05,
+    "threshold": 0.075,
+    "criterion": 0.04997501249375312,
+    "total": 3080,
+    "automatic": 1984,
+    "wrong": 124,
+    "marginal": 0.04025974025974026,
+    "conditional": 0.0625
+  },
+  {
+    "target": 0.1,
+    "threshold": 0.042,
+    "criterion": 0.09795102448775612,
+    "total": 3080,
+    "automatic": 2412,
+    "wrong": 267,
+    "marginal": 0.08668831168831169,
+    "conditional": 0.11069651741293532
+  }
+]

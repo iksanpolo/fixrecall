@@ -1,0 +1,1816 @@
+{
+  "summary": {
+    "n": 360,
+    "correct": 360,
+    "automatic": 216,
+    "wrong_auto": 0,
+    "decision_ci": [
+      1,
+      1
+    ],
+    "median_ms": 206.76497,
+    "p95_ms": 288.36268
+  },
+  "rows": [
+    {
+      "id": 0,
+      "action": "review",
+      "ms": 160.38912
+    },
+    {
+      "id": 1,
+      "action": "review",
+      "ms": 196.16501
+    },
+    {
+      "id": 2,
+      "action": "review",
+      "ms": 108.75094
+    },
+    {
+      "id": 3,
+      "action": "review",
+      "ms": 114.19465
+    },
+    {
+      "id": 4,
+      "action": "review",
+      "ms": 121.98293
+    },
+    {
+      "id": 5,
+      "action": "review",
+      "ms": 171.61291
+    },
+    {
+      "id": 6,
+      "action": "review",
+      "ms": 158.17905
+    },
+    {
+      "id": 7,
+      "action": "review",
+      "ms": 180.702
+    },
+    {
+      "id": 8,
+      "action": "review",
+      "ms": 160.41429
+    },
+    {
+      "id": 9,
+      "action": "review",
+      "ms": 191.66847
+    },
+    {
+      "id": 10,
+      "action": "review",
+      "ms": 179.45301
+    },
+    {
+      "id": 11,
+      "action": "review",
+      "ms": 253.26482
+    },
+    {
+      "id": 12,
+      "action": "split by month",
+      "ms": 182.29223
+    },
+    {
+      "id": 13,
+      "action": "deduplicate by invoice",
+      "ms": 208.95721
+    },
+    {
+      "id": 14,
+      "action": "refresh calendar",
+      "ms": 212.1643
+    },
+    {
+      "id": 15,
+      "action": "resend invitation",
+      "ms": 192.73786
+    },
+    {
+      "id": 16,
+      "action": "refresh totals",
+      "ms": 186.78198
+    },
+    {
+      "id": 17,
+      "action": "set account timezone",
+      "ms": 202.20861
+    },
+    {
+      "id": 18,
+      "action": "refresh index",
+      "ms": 187.26316
+    },
+    {
+      "id": 19,
+      "action": "split archive",
+      "ms": 197.20705
+    },
+    {
+      "id": 20,
+      "action": "refresh preview",
+      "ms": 237.70971
+    },
+    {
+      "id": 21,
+      "action": "reset digest",
+      "ms": 228.81787
+    },
+    {
+      "id": 22,
+      "action": "save view",
+      "ms": 205.93593
+    },
+    {
+      "id": 23,
+      "action": "resize panel",
+      "ms": 184.72975
+    },
+    {
+      "id": 24,
+      "action": "split by month",
+      "ms": 210.99851
+    },
+    {
+      "id": 25,
+      "action": "deduplicate by invoice",
+      "ms": 289.29301
+    },
+    {
+      "id": 26,
+      "action": "refresh calendar",
+      "ms": 263.74242
+    },
+    {
+      "id": 27,
+      "action": "resend invitation",
+      "ms": 216.88112
+    },
+    {
+      "id": 28,
+      "action": "refresh totals",
+      "ms": 212.7746
+    },
+    {
+      "id": 29,
+      "action": "set account timezone",
+      "ms": 223.09517
+    },
+    {
+      "id": 30,
+      "action": "refresh index",
+      "ms": 226.26509
+    },
+    {
+      "id": 31,
+      "action": "split archive",
+      "ms": 195.19308
+    },
+    {
+      "id": 32,
+      "action": "refresh preview",
+      "ms": 202.48386
+    },
+    {
+      "id": 33,
+      "action": "reset digest",
+      "ms": 173.36231
+    },
+    {
+      "id": 34,
+      "action": "save view",
+      "ms": 338.74588
+    },
+    {
+      "id": 35,
+      "action": "resize panel",
+      "ms": 219.15892
+    },
+    {
+      "id": 36,
+      "action": "split by month",
+      "ms": 207.86755
+    },
+    {
+      "id": 37,
+      "action": "deduplicate by invoice",
+      "ms": 203.43116
+    },
+    {
+      "id": 38,
+      "action": "refresh calendar",
+      "ms": 225.58694
+    },
+    {
+      "id": 39,
+      "action": "resend invitation",
+      "ms": 200.59423
+    },
+    {
+      "id": 40,
+      "action": "refresh totals",
+      "ms": 224.50081
+    },
+    {
+      "id": 41,
+      "action": "set account timezone",
+      "ms": 224.38205
+    },
+    {
+      "id": 42,
+      "action": "refresh index",
+      "ms": 211.43738
+    },
+    {
+      "id": 43,
+      "action": "split archive",
+      "ms": 222.57087
+    },
+    {
+      "id": 44,
+      "action": "refresh preview",
+      "ms": 462.10228
+    },
+    {
+      "id": 45,
+      "action": "reset digest",
+      "ms": 320.66786
+    },
+    {
+      "id": 46,
+      "action": "save view",
+      "ms": 317.08509
+    },
+    {
+      "id": 47,
+      "action": "resize panel",
+      "ms": 296.21666
+    },
+    {
+      "id": 48,
+      "action": "split by month",
+      "ms": 246.85544
+    },
+    {
+      "id": 49,
+      "action": "deduplicate by invoice",
+      "ms": 259.30728
+    },
+    {
+      "id": 50,
+      "action": "refresh calendar",
+      "ms": 190.9464
+    },
+    {
+      "id": 51,
+      "action": "resend invitation",
+      "ms": 183.97543
+    },
+    {
+      "id": 52,
+      "action": "refresh totals",
+      "ms": 181.12095
+    },
+    {
+      "id": 53,
+      "action": "set account timezone",
+      "ms": 303.02608
+    },
+    {
+      "id": 54,
+      "action": "refresh index",
+      "ms": 225.95293
+    },
+    {
+      "id": 55,
+      "action": "split archive",
+      "ms": 203.88945
+    },
+    {
+      "id": 56,
+      "action": "refresh preview",
+      "ms": 201.08634
+    },
+    {
+      "id": 57,
+      "action": "reset digest",
+      "ms": 195.22374
+    },
+    {
+      "id": 58,
+      "action": "save view",
+      "ms": 192.64964
+    },
+    {
+      "id": 59,
+      "action": "resize panel",
+      "ms": 204.12395
+    },
+    {
+      "id": 60,
+      "action": "queue a background export",
+      "ms": 168.01328
+    },
+    {
+      "id": 61,
+      "action": "deduplicate by event ID",
+      "ms": 240.65465
+    },
+    {
+      "id": 62,
+      "action": "renew sync cursor",
+      "ms": 205.87818
+    },
+    {
+      "id": 63,
+      "action": "generate a workspace link",
+      "ms": 201.50441
+    },
+    {
+      "id": 64,
+      "action": "rebuild summary",
+      "ms": 209.37492
+    },
+    {
+      "id": 65,
+      "action": "set report timezone",
+      "ms": 234.22914
+    },
+    {
+      "id": 66,
+      "action": "switch to full search",
+      "ms": 255.87861
+    },
+    {
+      "id": 67,
+      "action": "start batch import",
+      "ms": 277.34416
+    },
+    {
+      "id": 68,
+      "action": "regenerate thumbnail",
+      "ms": 237.56576
+    },
+    {
+      "id": 69,
+      "action": "select delivery window",
+      "ms": 234.73622
+    },
+    {
+      "id": 70,
+      "action": "pin project filter",
+      "ms": 248.4803
+    },
+    {
+      "id": 71,
+      "action": "wrap axis labels",
+      "ms": 196.42625
+    },
+    {
+      "id": 72,
+      "action": "split by month",
+      "ms": 210.74689
+    },
+    {
+      "id": 73,
+      "action": "deduplicate by invoice",
+      "ms": 243.2329
+    },
+    {
+      "id": 74,
+      "action": "refresh calendar",
+      "ms": 225.74839
+    },
+    {
+      "id": 75,
+      "action": "resend invitation",
+      "ms": 200.58547
+    },
+    {
+      "id": 76,
+      "action": "refresh totals",
+      "ms": 220.05036
+    },
+    {
+      "id": 77,
+      "action": "set account timezone",
+      "ms": 215.68768
+    },
+    {
+      "id": 78,
+      "action": "refresh index",
+      "ms": 200.78609
+    },
+    {
+      "id": 79,
+      "action": "split archive",
+      "ms": 188.68742
+    },
+    {
+      "id": 80,
+      "action": "refresh preview",
+      "ms": 209.83443
+    },
+    {
+      "id": 81,
+      "action": "reset digest",
+      "ms": 208.53369
+    },
+    {
+      "id": 82,
+      "action": "save view",
+      "ms": 200.5461
+    },
+    {
+      "id": 83,
+      "action": "resize panel",
+      "ms": 420.69232
+    },
+    {
+      "id": 84,
+      "action": "ask",
+      "ms": 461.58493
+    },
+    {
+      "id": 85,
+      "action": "ask",
+      "ms": 225.70849
+    },
+    {
+      "id": 86,
+      "action": "ask",
+      "ms": 253.84011
+    },
+    {
+      "id": 87,
+      "action": "ask",
+      "ms": 212.64714
+    },
+    {
+      "id": 88,
+      "action": "ask",
+      "ms": 212.71415
+    },
+    {
+      "id": 89,
+      "action": "ask",
+      "ms": 228.06859
+    },
+    {
+      "id": 90,
+      "action": "ask",
+      "ms": 206.41544
+    },
+    {
+      "id": 91,
+      "action": "ask",
+      "ms": 245.16245
+    },
+    {
+      "id": 92,
+      "action": "ask",
+      "ms": 288.36268
+    },
+    {
+      "id": 93,
+      "action": "ask",
+      "ms": 301.92871
+    },
+    {
+      "id": 94,
+      "action": "ask",
+      "ms": 239.91476
+    },
+    {
+      "id": 95,
+      "action": "ask",
+      "ms": 211.38739
+    },
+    {
+      "id": 96,
+      "action": "ask",
+      "ms": 260.40046
+    },
+    {
+      "id": 97,
+      "action": "ask",
+      "ms": 219.22201
+    },
+    {
+      "id": 98,
+      "action": "ask",
+      "ms": 240.03275
+    },
+    {
+      "id": 99,
+      "action": "ask",
+      "ms": 247.14679
+    },
+    {
+      "id": 100,
+      "action": "ask",
+      "ms": 207.93789
+    },
+    {
+      "id": 101,
+      "action": "ask",
+      "ms": 223.39629
+    },
+    {
+      "id": 102,
+      "action": "ask",
+      "ms": 202.84895
+    },
+    {
+      "id": 103,
+      "action": "ask",
+      "ms": 260.25531
+    },
+    {
+      "id": 104,
+      "action": "ask",
+      "ms": 201.49557
+    },
+    {
+      "id": 105,
+      "action": "ask",
+      "ms": 195.87245
+    },
+    {
+      "id": 106,
+      "action": "ask",
+      "ms": 234.68546
+    },
+    {
+      "id": 107,
+      "action": "ask",
+      "ms": 197.82404
+    },
+    {
+      "id": 108,
+      "action": "review",
+      "ms": 68.87195
+    },
+    {
+      "id": 109,
+      "action": "review",
+      "ms": 35.37036
+    },
+    {
+      "id": 110,
+      "action": "review",
+      "ms": 31.01571
+    },
+    {
+      "id": 111,
+      "action": "review",
+      "ms": 44.98746
+    },
+    {
+      "id": 112,
+      "action": "review",
+      "ms": 35.35019
+    },
+    {
+      "id": 113,
+      "action": "review",
+      "ms": 51.62951
+    },
+    {
+      "id": 114,
+      "action": "review",
+      "ms": 28.03992
+    },
+    {
+      "id": 115,
+      "action": "review",
+      "ms": 28.5304
+    },
+    {
+      "id": 116,
+      "action": "review",
+      "ms": 56.33637
+    },
+    {
+      "id": 117,
+      "action": "review",
+      "ms": 27.08921
+    },
+    {
+      "id": 118,
+      "action": "review",
+      "ms": 28.57221
+    },
+    {
+      "id": 119,
+      "action": "review",
+      "ms": 47.686
+    },
+    {
+      "id": 0,
+      "action": "review",
+      "ms": 32.21405
+    },
+    {
+      "id": 1,
+      "action": "review",
+      "ms": 51.93841
+    },
+    {
+      "id": 2,
+      "action": "review",
+      "ms": 105.36082
+    },
+    {
+      "id": 3,
+      "action": "review",
+      "ms": 108.61257
+    },
+    {
+      "id": 4,
+      "action": "review",
+      "ms": 117.15192
+    },
+    {
+      "id": 5,
+      "action": "review",
+      "ms": 160.9412
+    },
+    {
+      "id": 6,
+      "action": "review",
+      "ms": 145.04853
+    },
+    {
+      "id": 7,
+      "action": "review",
+      "ms": 222.10803
+    },
+    {
+      "id": 8,
+      "action": "review",
+      "ms": 184.04791
+    },
+    {
+      "id": 9,
+      "action": "review",
+      "ms": 211.38605
+    },
+    {
+      "id": 10,
+      "action": "review",
+      "ms": 236.28991
+    },
+    {
+      "id": 11,
+      "action": "review",
+      "ms": 189.52939
+    },
+    {
+      "id": 12,
+      "action": "split by month",
+      "ms": 234.55269
+    },
+    {
+      "id": 13,
+      "action": "deduplicate by invoice",
+      "ms": 283.444
+    },
+    {
+      "id": 14,
+      "action": "refresh calendar",
+      "ms": 405.97439
+    },
+    {
+      "id": 15,
+      "action": "resend invitation",
+      "ms": 244.07212
+    },
+    {
+      "id": 16,
+      "action": "refresh totals",
+      "ms": 236.21904
+    },
+    {
+      "id": 17,
+      "action": "set account timezone",
+      "ms": 217.58311
+    },
+    {
+      "id": 18,
+      "action": "refresh index",
+      "ms": 208.73657
+    },
+    {
+      "id": 19,
+      "action": "split archive",
+      "ms": 200.3489
+    },
+    {
+      "id": 20,
+      "action": "refresh preview",
+      "ms": 202.95211
+    },
+    {
+      "id": 21,
+      "action": "reset digest",
+      "ms": 203.53388
+    },
+    {
+      "id": 22,
+      "action": "save view",
+      "ms": 260.76054
+    },
+    {
+      "id": 23,
+      "action": "resize panel",
+      "ms": 201.23064
+    },
+    {
+      "id": 24,
+      "action": "split by month",
+      "ms": 232.49877
+    },
+    {
+      "id": 25,
+      "action": "deduplicate by invoice",
+      "ms": 231.76764
+    },
+    {
+      "id": 26,
+      "action": "refresh calendar",
+      "ms": 191.90158
+    },
+    {
+      "id": 27,
+      "action": "resend invitation",
+      "ms": 202.6136
+    },
+    {
+      "id": 28,
+      "action": "refresh totals",
+      "ms": 261.35492
+    },
+    {
+      "id": 29,
+      "action": "set account timezone",
+      "ms": 203.24146
+    },
+    {
+      "id": 30,
+      "action": "refresh index",
+      "ms": 278.2249
+    },
+    {
+      "id": 31,
+      "action": "split archive",
+      "ms": 210.00735
+    },
+    {
+      "id": 32,
+      "action": "refresh preview",
+      "ms": 203.08898
+    },
+    {
+      "id": 33,
+      "action": "reset digest",
+      "ms": 222.23507
+    },
+    {
+      "id": 34,
+      "action": "save view",
+      "ms": 199.77394
+    },
+    {
+      "id": 35,
+      "action": "resize panel",
+      "ms": 195.01217
+    },
+    {
+      "id": 36,
+      "action": "split by month",
+      "ms": 214.25502
+    },
+    {
+      "id": 37,
+      "action": "deduplicate by invoice",
+      "ms": 290.31904
+    },
+    {
+      "id": 38,
+      "action": "refresh calendar",
+      "ms": 233.46056
+    },
+    {
+      "id": 39,
+      "action": "resend invitation",
+      "ms": 261.59776
+    },
+    {
+      "id": 40,
+      "action": "refresh totals",
+      "ms": 206.87777
+    },
+    {
+      "id": 41,
+      "action": "set account timezone",
+      "ms": 203.78487
+    },
+    {
+      "id": 42,
+      "action": "refresh index",
+      "ms": 188.97799
+    },
+    {
+      "id": 43,
+      "action": "split archive",
+      "ms": 204.13884
+    },
+    {
+      "id": 44,
+      "action": "refresh preview",
+      "ms": 196.30328
+    },
+    {
+      "id": 45,
+      "action": "reset digest",
+      "ms": 198.18448
+    },
+    {
+      "id": 46,
+      "action": "save view",
+      "ms": 199.01056
+    },
+    {
+      "id": 47,
+      "action": "resize panel",
+      "ms": 203.6155
+    },
+    {
+      "id": 48,
+      "action": "split by month",
+      "ms": 224.46964
+    },
+    {
+      "id": 49,
+      "action": "deduplicate by invoice",
+      "ms": 222.1202
+    },
+    {
+      "id": 50,
+      "action": "refresh calendar",
+      "ms": 263.94896
+    },
+    {
+      "id": 51,
+      "action": "resend invitation",
+      "ms": 203.33603
+    },
+    {
+      "id": 52,
+      "action": "refresh totals",
+      "ms": 198.75888
+    },
+    {
+      "id": 53,
+      "action": "set account timezone",
+      "ms": 208.849
+    },
+    {
+      "id": 54,
+      "action": "refresh index",
+      "ms": 189.9328
+    },
+    {
+      "id": 55,
+      "action": "split archive",
+      "ms": 184.9473
+    },
+    {
+      "id": 56,
+      "action": "refresh preview",
+      "ms": 202.4227
+    },
+    {
+      "id": 57,
+      "action": "reset digest",
+      "ms": 183.30785
+    },
+    {
+      "id": 58,
+      "action": "save view",
+      "ms": 204.85683
+    },
+    {
+      "id": 59,
+      "action": "resize panel",
+      "ms": 186.03923
+    },
+    {
+      "id": 60,
+      "action": "queue a background export",
+      "ms": 324.10988
+    },
+    {
+      "id": 61,
+      "action": "deduplicate by event ID",
+      "ms": 474.31452
+    },
+    {
+      "id": 62,
+      "action": "renew sync cursor",
+      "ms": 198.763
+    },
+    {
+      "id": 63,
+      "action": "generate a workspace link",
+      "ms": 160.423
+    },
+    {
+      "id": 64,
+      "action": "rebuild summary",
+      "ms": 199.20397
+    },
+    {
+      "id": 65,
+      "action": "set report timezone",
+      "ms": 203.55092
+    },
+    {
+      "id": 66,
+      "action": "switch to full search",
+      "ms": 219.23985
+    },
+    {
+      "id": 67,
+      "action": "start batch import",
+      "ms": 204.9796
+    },
+    {
+      "id": 68,
+      "action": "regenerate thumbnail",
+      "ms": 206.70056
+    },
+    {
+      "id": 69,
+      "action": "select delivery window",
+      "ms": 199.57502
+    },
+    {
+      "id": 70,
+      "action": "pin project filter",
+      "ms": 267.37002
+    },
+    {
+      "id": 71,
+      "action": "wrap axis labels",
+      "ms": 195.73098
+    },
+    {
+      "id": 72,
+      "action": "split by month",
+      "ms": 235.27224
+    },
+    {
+      "id": 73,
+      "action": "deduplicate by invoice",
+      "ms": 245.78504
+    },
+    {
+      "id": 74,
+      "action": "refresh calendar",
+      "ms": 251.96435
+    },
+    {
+      "id": 75,
+      "action": "resend invitation",
+      "ms": 204.67908
+    },
+    {
+      "id": 76,
+      "action": "refresh totals",
+      "ms": 303.50734
+    },
+    {
+      "id": 77,
+      "action": "set account timezone",
+      "ms": 259.48735
+    },
+    {
+      "id": 78,
+      "action": "refresh index",
+      "ms": 238.7234
+    },
+    {
+      "id": 79,
+      "action": "split archive",
+      "ms": 233.79584
+    },
+    {
+      "id": 80,
+      "action": "refresh preview",
+      "ms": 204.78343
+    },
+    {
+      "id": 81,
+      "action": "reset digest",
+      "ms": 254.87531
+    },
+    {
+      "id": 82,
+      "action": "save view",
+      "ms": 218.50379
+    },
+    {
+      "id": 83,
+      "action": "resize panel",
+      "ms": 194.19851
+    },
+    {
+      "id": 84,
+      "action": "ask",
+      "ms": 235.32624
+    },
+    {
+      "id": 85,
+      "action": "ask",
+      "ms": 213.72624
+    },
+    {
+      "id": 86,
+      "action": "ask",
+      "ms": 196.82604
+    },
+    {
+      "id": 87,
+      "action": "ask",
+      "ms": 201.57426
+    },
+    {
+      "id": 88,
+      "action": "ask",
+      "ms": 245.40178
+    },
+    {
+      "id": 89,
+      "action": "ask",
+      "ms": 225.24561
+    },
+    {
+      "id": 90,
+      "action": "ask",
+      "ms": 265.52228
+    },
+    {
+      "id": 91,
+      "action": "ask",
+      "ms": 213.9367
+    },
+    {
+      "id": 92,
+      "action": "ask",
+      "ms": 218.63694
+    },
+    {
+      "id": 93,
+      "action": "ask",
+      "ms": 199.37024
+    },
+    {
+      "id": 94,
+      "action": "ask",
+      "ms": 198.72069
+    },
+    {
+      "id": 95,
+      "action": "ask",
+      "ms": 273.03416
+    },
+    {
+      "id": 96,
+      "action": "ask",
+      "ms": 231.90683
+    },
+    {
+      "id": 97,
+      "action": "ask",
+      "ms": 223.81055
+    },
+    {
+      "id": 98,
+      "action": "ask",
+      "ms": 205.30295
+    },
+    {
+      "id": 99,
+      "action": "ask",
+      "ms": 192.54897
+    },
+    {
+      "id": 100,
+      "action": "ask",
+      "ms": 191.99742
+    },
+    {
+      "id": 101,
+      "action": "ask",
+      "ms": 254.85563
+    },
+    {
+      "id": 102,
+      "action": "ask",
+      "ms": 245.51055
+    },
+    {
+      "id": 103,
+      "action": "ask",
+      "ms": 285.84226
+    },
+    {
+      "id": 104,
+      "action": "ask",
+      "ms": 263.2471
+    },
+    {
+      "id": 105,
+      "action": "ask",
+      "ms": 251.45494
+    },
+    {
+      "id": 106,
+      "action": "ask",
+      "ms": 212.73524
+    },
+    {
+      "id": 107,
+      "action": "ask",
+      "ms": 194.19706
+    },
+    {
+      "id": 108,
+      "action": "review",
+      "ms": 66.78598
+    },
+    {
+      "id": 109,
+      "action": "review",
+      "ms": 37.23569
+    },
+    {
+      "id": 110,
+      "action": "review",
+      "ms": 47.92635
+    },
+    {
+      "id": 111,
+      "action": "review",
+      "ms": 35.26196
+    },
+    {
+      "id": 112,
+      "action": "review",
+      "ms": 52.84325
+    },
+    {
+      "id": 113,
+      "action": "review",
+      "ms": 36.55607
+    },
+    {
+      "id": 114,
+      "action": "review",
+      "ms": 32.91178
+    },
+    {
+      "id": 115,
+      "action": "review",
+      "ms": 55.15843
+    },
+    {
+      "id": 116,
+      "action": "review",
+      "ms": 32.66529
+    },
+    {
+      "id": 117,
+      "action": "review",
+      "ms": 66.0551
+    },
+    {
+      "id": 118,
+      "action": "review",
+      "ms": 34.12554
+    },
+    {
+      "id": 119,
+      "action": "review",
+      "ms": 43.1059
+    },
+    {
+      "id": 0,
+      "action": "review",
+      "ms": 41.85784
+    },
+    {
+      "id": 1,
+      "action": "review",
+      "ms": 76.89852
+    },
+    {
+      "id": 2,
+      "action": "review",
+      "ms": 142.83073
+    },
+    {
+      "id": 3,
+      "action": "review",
+      "ms": 177.30577
+    },
+    {
+      "id": 4,
+      "action": "review",
+      "ms": 117.28485
+    },
+    {
+      "id": 5,
+      "action": "review",
+      "ms": 194.65739
+    },
+    {
+      "id": 6,
+      "action": "review",
+      "ms": 152.06495
+    },
+    {
+      "id": 7,
+      "action": "review",
+      "ms": 150.82245
+    },
+    {
+      "id": 8,
+      "action": "review",
+      "ms": 184.65492
+    },
+    {
+      "id": 9,
+      "action": "review",
+      "ms": 201.73629
+    },
+    {
+      "id": 10,
+      "action": "review",
+      "ms": 199.2976
+    },
+    {
+      "id": 11,
+      "action": "review",
+      "ms": 193.9634
+    },
+    {
+      "id": 12,
+      "action": "split by month",
+      "ms": 287.84584
+    },
+    {
+      "id": 13,
+      "action": "deduplicate by invoice",
+      "ms": 217.07028
+    },
+    {
+      "id": 14,
+      "action": "refresh calendar",
+      "ms": 204.71446
+    },
+    {
+      "id": 15,
+      "action": "resend invitation",
+      "ms": 198.36561
+    },
+    {
+      "id": 16,
+      "action": "refresh totals",
+      "ms": 242.66721
+    },
+    {
+      "id": 17,
+      "action": "set account timezone",
+      "ms": 212.48106
+    },
+    {
+      "id": 18,
+      "action": "refresh index",
+      "ms": 189.88504
+    },
+    {
+      "id": 19,
+      "action": "split archive",
+      "ms": 185.25001
+    },
+    {
+      "id": 20,
+      "action": "refresh preview",
+      "ms": 220.53368
+    },
+    {
+      "id": 21,
+      "action": "reset digest",
+      "ms": 203.80288
+    },
+    {
+      "id": 22,
+      "action": "save view",
+      "ms": 210.32444
+    },
+    {
+      "id": 23,
+      "action": "resize panel",
+      "ms": 215.41602
+    },
+    {
+      "id": 24,
+      "action": "split by month",
+      "ms": 222.59776
+    },
+    {
+      "id": 25,
+      "action": "deduplicate by invoice",
+      "ms": 224.93432
+    },
+    {
+      "id": 26,
+      "action": "refresh calendar",
+      "ms": 251.52018
+    },
+    {
+      "id": 27,
+      "action": "resend invitation",
+      "ms": 201.84311
+    },
+    {
+      "id": 28,
+      "action": "refresh totals",
+      "ms": 213.77684
+    },
+    {
+      "id": 29,
+      "action": "set account timezone",
+      "ms": 230.66393
+    },
+    {
+      "id": 30,
+      "action": "refresh index",
+      "ms": 176.76806
+    },
+    {
+      "id": 31,
+      "action": "split archive",
+      "ms": 235.51233
+    },
+    {
+      "id": 32,
+      "action": "refresh preview",
+      "ms": 190.34029
+    },
+    {
+      "id": 33,
+      "action": "reset digest",
+      "ms": 213.13476
+    },
+    {
+      "id": 34,
+      "action": "save view",
+      "ms": 209.58335
+    },
+    {
+      "id": 35,
+      "action": "resize panel",
+      "ms": 200.5688
+    },
+    {
+      "id": 36,
+      "action": "split by month",
+      "ms": 231.40142
+    },
+    {
+      "id": 37,
+      "action": "deduplicate by invoice",
+      "ms": 455.60405
+    },
+    {
+      "id": 38,
+      "action": "refresh calendar",
+      "ms": 320.08959
+    },
+    {
+      "id": 39,
+      "action": "resend invitation",
+      "ms": 206.00271
+    },
+    {
+      "id": 40,
+      "action": "refresh totals",
+      "ms": 205.93642
+    },
+    {
+      "id": 41,
+      "action": "set account timezone",
+      "ms": 208.26385
+    },
+    {
+      "id": 42,
+      "action": "refresh index",
+      "ms": 202.78718
+    },
+    {
+      "id": 43,
+      "action": "split archive",
+      "ms": 187.65956
+    },
+    {
+      "id": 44,
+      "action": "refresh preview",
+      "ms": 198.26843
+    },
+    {
+      "id": 45,
+      "action": "reset digest",
+      "ms": 203.86999
+    },
+    {
+      "id": 46,
+      "action": "save view",
+      "ms": 193.85261
+    },
+    {
+      "id": 47,
+      "action": "resize panel",
+      "ms": 190.16532
+    },
+    {
+      "id": 48,
+      "action": "split by month",
+      "ms": 243.90547
+    },
+    {
+      "id": 49,
+      "action": "deduplicate by invoice",
+      "ms": 227.68853
+    },
+    {
+      "id": 50,
+      "action": "refresh calendar",
+      "ms": 172.75842
+    },
+    {
+      "id": 51,
+      "action": "resend invitation",
+      "ms": 199.39613
+    },
+    {
+      "id": 52,
+      "action": "refresh totals",
+      "ms": 212.31886
+    },
+    {
+      "id": 53,
+      "action": "set account timezone",
+      "ms": 192.84592
+    },
+    {
+      "id": 54,
+      "action": "refresh index",
+      "ms": 219.47091
+    },
+    {
+      "id": 55,
+      "action": "split archive",
+      "ms": 210.66693
+    },
+    {
+      "id": 56,
+      "action": "refresh preview",
+      "ms": 199.15094
+    },
+    {
+      "id": 57,
+      "action": "reset digest",
+      "ms": 202.73378
+    },
+    {
+      "id": 58,
+      "action": "save view",
+      "ms": 167.47804
+    },
+    {
+      "id": 59,
+      "action": "resize panel",
+      "ms": 199.68816
+    },
+    {
+      "id": 60,
+      "action": "queue a background export",
+      "ms": 197.14605
+    },
+    {
+      "id": 61,
+      "action": "deduplicate by event ID",
+      "ms": 261.62885
+    },
+    {
+      "id": 62,
+      "action": "renew sync cursor",
+      "ms": 206.82938
+    },
+    {
+      "id": 63,
+      "action": "generate a workspace link",
+      "ms": 211.95339
+    },
+    {
+      "id": 64,
+      "action": "rebuild summary",
+      "ms": 232.47755
+    },
+    {
+      "id": 65,
+      "action": "set report timezone",
+      "ms": 207.02632
+    },
+    {
+      "id": 66,
+      "action": "switch to full search",
+      "ms": 246.98189
+    },
+    {
+      "id": 67,
+      "action": "start batch import",
+      "ms": 278.83199
+    },
+    {
+      "id": 68,
+      "action": "regenerate thumbnail",
+      "ms": 239.28071
+    },
+    {
+      "id": 69,
+      "action": "select delivery window",
+      "ms": 224.27043
+    },
+    {
+      "id": 70,
+      "action": "pin project filter",
+      "ms": 189.08097
+    },
+    {
+      "id": 71,
+      "action": "wrap axis labels",
+      "ms": 194.39891
+    },
+    {
+      "id": 72,
+      "action": "split by month",
+      "ms": 214.1705
+    },
+    {
+      "id": 73,
+      "action": "deduplicate by invoice",
+      "ms": 279.51066
+    },
+    {
+      "id": 74,
+      "action": "refresh calendar",
+      "ms": 221.06102
+    },
+    {
+      "id": 75,
+      "action": "resend invitation",
+      "ms": 203.94733
+    },
+    {
+      "id": 76,
+      "action": "refresh totals",
+      "ms": 239.90594
+    },
+    {
+      "id": 77,
+      "action": "set account timezone",
+      "ms": 227.87366
+    },
+    {
+      "id": 78,
+      "action": "refresh index",
+      "ms": 285.31186
+    },
+    {
+      "id": 79,
+      "action": "split archive",
+      "ms": 194.21877
+    },
+    {
+      "id": 80,
+      "action": "refresh preview",
+      "ms": 195.31866
+    },
+    {
+      "id": 81,
+      "action": "reset digest",
+      "ms": 211.78274
+    },
+    {
+      "id": 82,
+      "action": "save view",
+      "ms": 251.21597
+    },
+    {
+      "id": 83,
+      "action": "resize panel",
+      "ms": 231.91817
+    },
+    {
+      "id": 84,
+      "action": "ask",
+      "ms": 251.44703
+    },
+    {
+      "id": 85,
+      "action": "ask",
+      "ms": 246.66957
+    },
+    {
+      "id": 86,
+      "action": "ask",
+      "ms": 215.34659
+    },
+    {
+      "id": 87,
+      "action": "ask",
+      "ms": 227.06676
+    },
+    {
+      "id": 88,
+      "action": "ask",
+      "ms": 217.98874
+    },
+    {
+      "id": 89,
+      "action": "ask",
+      "ms": 257.72633
+    },
+    {
+      "id": 90,
+      "action": "ask",
+      "ms": 236.76461
+    },
+    {
+      "id": 91,
+      "action": "ask",
+      "ms": 257.61419
+    },
+    {
+      "id": 92,
+      "action": "ask",
+      "ms": 203.60658
+    },
+    {
+      "id": 93,
+      "action": "ask",
+      "ms": 221.2983
+    },
+    {
+      "id": 94,
+      "action": "ask",
+      "ms": 213.99682
+    },
+    {
+      "id": 95,
+      "action": "ask",
+      "ms": 254.96313
+    },
+    {
+      "id": 96,
+      "action": "ask",
+      "ms": 269.02689
+    },
+    {
+      "id": 97,
+      "action": "ask",
+      "ms": 238.42997
+    },
+    {
+      "id": 98,
+      "action": "ask",
+      "ms": 204.77042
+    },
+    {
+      "id": 99,
+      "action": "ask",
+      "ms": 241.97794
+    },
+    {
+      "id": 100,
+      "action": "ask",
+      "ms": 252.88798
+    },
+    {
+      "id": 101,
+      "action": "ask",
+      "ms": 245.3267
+    },
+    {
+      "id": 102,
+      "action": "ask",
+      "ms": 192.76747
+    },
+    {
+      "id": 103,
+      "action": "ask",
+      "ms": 214.64913
+    },
+    {
+      "id": 104,
+      "action": "ask",
+      "ms": 235.10538
+    },
+    {
+      "id": 105,
+      "action": "ask",
+      "ms": 199.68958
+    },
+    {
+      "id": 106,
+      "action": "ask",
+      "ms": 212.43059
+    },
+    {
+      "id": 107,
+      "action": "ask",
+      "ms": 300.64368
+    },
+    {
+      "id": 108,
+      "action": "review",
+      "ms": 55.55114
+    },
+    {
+      "id": 109,
+      "action": "review",
+      "ms": 47.91882
+    },
+    {
+      "id": 110,
+      "action": "review",
+      "ms": 25.17123
+    },
+    {
+      "id": 111,
+      "action": "review",
+      "ms": 27.38902
+    },
+    {
+      "id": 112,
+      "action": "review",
+      "ms": 49.1606
+    },
+    {
+      "id": 113,
+      "action": "review",
+      "ms": 30.95461
+    },
+    {
+      "id": 114,
+      "action": "review",
+      "ms": 68.36756
+    },
+    {
+      "id": 115,
+      "action": "review",
+      "ms": 49.78972
+    },
+    {
+      "id": 116,
+      "action": "review",
+      "ms": 49.49285
+    },
+    {
+      "id": 117,
+      "action": "review",
+      "ms": 24.57835
+    },
+    {
+      "id": 118,
+      "action": "review",
+      "ms": 30.03295
+    },
+    {
+      "id": 119,
+      "action": "review",
+      "ms": 48.97811
+    }
+  ]
+}

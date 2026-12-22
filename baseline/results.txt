@@ -1,0 +1,7 @@
+10003 3080 77
+7996 2000
+wrong nearest/centroid 641 643
+cost,margin,accepted,wrong,total 2 0.033 2533 316 1179
+cost,margin,accepted,wrong,total 5 0.101 1722 72 1718
+cost,margin,accepted,wrong,total 10 0.114 1597 58 2063
+cost,margin,accepted,wrong,total 20 0.18 1020 17 2400
