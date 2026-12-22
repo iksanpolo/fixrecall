@@ -99,3 +99,17 @@ Operational decision: keep explicit version checks and human approval. Treat unv
 [Set B](scenarios/README.md) uses 120 queries across 12 product families, 12 timed approval events and 24 tenants. One control per family matches both wording and version/deployment across tenants at different times. We adapted the revised draft to remove explicit episode and sequence fields, direct control hints and ambiguous approval scopes. The development team knows the generator design. The scenarios are separate from the latency benchmark.
 
 Run `.venv/bin/python episode_check.py` against local Meko. The scorer reads the separate label file after the replay. The [receipt](evidence/episodes.json) records 48 repeat links, 24 investigations, 24 clarification requests, 12 release investigations and 12 candidate suggestions, with no mismatches against the scripted routing labels. Only the 12 candidate suggestions require a compatible retrieved approval. The other decisions primarily test deterministic routing rules. Product names are supplied and one topic represents each product. This is a scope and chronology test, not independent semantic accuracy.
+
+## 8. Natural-language paraphrase & distractor benchmark
+
+To test retrieval beyond exact topic-prefix matching, `paraphrase_benchmark.py` evaluates 96 cases across the same 12 SaaS issue families: 48 unseen natural-language paraphrases (pre- and post-correction across `cloud v2` and `local`), 12 cold starts, 12 missing-context queries (`ask`), 12 unrelated out-of-scope distractors (`review`), and 12 cross-tenant controls (`Birch`, `review`). Every arm indexes the exact same canonical topic, short description, default fix, and `cloud v2` fix. Run `.venv/bin/python paraphrase_benchmark.py` against local Meko to reproduce [the saved receipt](evidence/paraphrase_benchmark.json).
+
+| Arm | Correct / 96 (95% family CI) | Paraphrase recall | Wrong automatic | Distractor FP | Cross-tenant leaks | Median / p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact SQL substring (`sql_exact`) | 48 (0.500–0.500) | 0/48 (0.0%) | 0 | 0 | 0 | 0.007 / 0.028 |
+| SQLite FTS5 keyword (`sql_fts`) | 89 (0.875–0.969) | 44/48 (91.7%) | 6 | 3 | 0 | 0.461 / 0.689 |
+| Character similarity (`nearest_char`) | 48 (0.500–0.500) | 0/48 (0.0%) | 0 | 0 | 0 | 1.307 / 1.705 |
+| Live Meko Datapack (`meko_semantic`) | 84 (0.813–0.938) | 45/48 (93.8%) | 12 | 6 | 0 | 237.241 / 398.033 |
+
+**Key empirical finding.** Live Meko achieved the highest paraphrase recall (**45/48, 93.8%**) with **0 cross-tenant leaks** and clean REST revocation on `cloud v2` updates, whereas exact SQL and character similarity missed all 48 paraphrases. However, accepting raw Meko `knowledge_base` hits without an external calibrated abstention gate produced **12 wrong automatic answers (6 distractor false positives)** because Meko's `knowledge_base` entries return `score: null` rather than a calibrated probability; raw SQLite FTS5 also produced 6 wrong automatic answers (3 distractor false positives). This directly motivates FixRecall's architecture: use Meko for isolated cross-session memory and revision revocation, and require FixRecall's expected-loss abstention gate and confirmation revalidation before any reply is reused.
+

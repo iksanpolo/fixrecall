@@ -164,3 +164,21 @@ def test_episode_set_separation_and_controls():
         )
         assert sum(not q["version"] or not q["deployment"] for q in episode) == 2
         assert all(event["answer"] not in q["message"] for q in episode)
+
+
+def test_paraphrase_benchmark_fixture_and_offline_arms():
+    from paraphrase_benchmark import build_fixture, run_arm, summarize
+
+    cases, gold, events = build_fixture()
+    assert len(cases) == len(gold) == 96
+    assert len(events) == 24
+    assert sum(c["kind"] == "distractor" for c in cases) == 12
+    assert sum(c["kind"] == "cross_tenant" for c in cases) == 12
+    assert sum(c["kind"] == "missing_context" for c in cases) == 12
+
+    for mode in ("sql_exact", "sql_fts", "nearest_char"):
+        rows = run_arm(mode, cases, events)
+        summary = summarize(rows, gold)
+        assert summary["n"] == 96
+        assert summary["cross_tenant_leaks"] == 0
+

@@ -28,9 +28,10 @@ Use a local test instance of Meko with the CLI on PATH, serving on loopback port
 ```bash
 .venv/bin/python live_check.py
 .venv/bin/python replay.py
+.venv/bin/python paraphrase_benchmark.py
 ```
 
-For an offline comparison run `.venv/bin/python replay.py docs nearest sql`. The replay tests the storage and retrieval mechanism under a controlled rule set. The live API test separately exercises the decision and correction service. A successful replay does not establish end-to-end autonomous resolution.
+For offline comparisons run `.venv/bin/python replay.py docs nearest sql` and `.venv/bin/python paraphrase_benchmark.py sql_exact sql_fts nearest_char`. The replay tests the storage and retrieval mechanism under a controlled rule set; `paraphrase_benchmark.py` additionally measures natural-language paraphrase recall, distractor false positives, and cross-tenant isolation across exact SQL, SQLite FTS5, character similarity, and live Meko. The live API test separately exercises the decision and correction service. A successful replay does not establish end-to-end autonomous resolution.
 
 ## Architecture and limits
 

@@ -1,0 +1,3158 @@
+{
+  "sql_exact": {
+    "summary": {
+      "n": 96,
+      "correct": 48,
+      "accuracy": 0.5,
+      "decision_ci_95": [
+        0.5,
+        0.5
+      ],
+      "paraphrase_recall": 0.0,
+      "paraphrase_hits": "0/48",
+      "automatic": 0,
+      "wrong_automatic": 0,
+      "distractor_false_positives": 0,
+      "cross_tenant_leaks": 0,
+      "median_ms": 0.007,
+      "p95_ms": 0.028
+    },
+    "rows": [
+      {
+        "id": 0,
+        "family": 0,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1
+      },
+      {
+        "id": 1,
+        "family": 1,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0306
+      },
+      {
+        "id": 2,
+        "family": 2,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0219
+      },
+      {
+        "id": 3,
+        "family": 3,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0127
+      },
+      {
+        "id": 4,
+        "family": 4,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0113
+      },
+      {
+        "id": 5,
+        "family": 5,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0131
+      },
+      {
+        "id": 6,
+        "family": 6,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0074
+      },
+      {
+        "id": 7,
+        "family": 7,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0333
+      },
+      {
+        "id": 8,
+        "family": 8,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0084
+      },
+      {
+        "id": 9,
+        "family": 9,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0073
+      },
+      {
+        "id": 10,
+        "family": 10,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0084
+      },
+      {
+        "id": 11,
+        "family": 11,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0311
+      },
+      {
+        "id": 12,
+        "family": 0,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0098
+      },
+      {
+        "id": 13,
+        "family": 1,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0073
+      },
+      {
+        "id": 14,
+        "family": 2,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0072
+      },
+      {
+        "id": 15,
+        "family": 3,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0071
+      },
+      {
+        "id": 16,
+        "family": 4,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 17,
+        "family": 5,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 18,
+        "family": 6,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0069
+      },
+      {
+        "id": 19,
+        "family": 7,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0064
+      },
+      {
+        "id": 20,
+        "family": 8,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 21,
+        "family": 9,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 22,
+        "family": 10,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 23,
+        "family": 11,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0104
+      },
+      {
+        "id": 24,
+        "family": 0,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0137
+      },
+      {
+        "id": 25,
+        "family": 1,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0125
+      },
+      {
+        "id": 26,
+        "family": 2,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0107
+      },
+      {
+        "id": 27,
+        "family": 3,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0114
+      },
+      {
+        "id": 28,
+        "family": 4,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0112
+      },
+      {
+        "id": 29,
+        "family": 5,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0126
+      },
+      {
+        "id": 30,
+        "family": 6,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0106
+      },
+      {
+        "id": 31,
+        "family": 7,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0095
+      },
+      {
+        "id": 32,
+        "family": 8,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0088
+      },
+      {
+        "id": 33,
+        "family": 9,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0131
+      },
+      {
+        "id": 34,
+        "family": 10,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0091
+      },
+      {
+        "id": 35,
+        "family": 11,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0084
+      },
+      {
+        "id": 36,
+        "family": 0,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.009
+      },
+      {
+        "id": 37,
+        "family": 1,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0075
+      },
+      {
+        "id": 38,
+        "family": 2,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.007
+      },
+      {
+        "id": 39,
+        "family": 3,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0068
+      },
+      {
+        "id": 40,
+        "family": 4,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 41,
+        "family": 5,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.007
+      },
+      {
+        "id": 42,
+        "family": 6,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0084
+      },
+      {
+        "id": 43,
+        "family": 7,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0098
+      },
+      {
+        "id": 44,
+        "family": 8,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0196
+      },
+      {
+        "id": 45,
+        "family": 9,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0145
+      },
+      {
+        "id": 46,
+        "family": 10,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0122
+      },
+      {
+        "id": 47,
+        "family": 11,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0123
+      },
+      {
+        "id": 48,
+        "family": 0,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0129
+      },
+      {
+        "id": 49,
+        "family": 1,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0275
+      },
+      {
+        "id": 50,
+        "family": 2,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0084
+      },
+      {
+        "id": 51,
+        "family": 3,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 52,
+        "family": 4,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0062
+      },
+      {
+        "id": 53,
+        "family": 5,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0063
+      },
+      {
+        "id": 54,
+        "family": 6,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0071
+      },
+      {
+        "id": 55,
+        "family": 7,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 56,
+        "family": 8,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0227
+      },
+      {
+        "id": 57,
+        "family": 9,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0092
+      },
+      {
+        "id": 58,
+        "family": 10,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.007
+      },
+      {
+        "id": 59,
+        "family": 11,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 60,
+        "family": 0,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.007
+      },
+      {
+        "id": 61,
+        "family": 1,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 62,
+        "family": 2,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 63,
+        "family": 3,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0066
+      },
+      {
+        "id": 64,
+        "family": 4,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0068
+      },
+      {
+        "id": 65,
+        "family": 5,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0066
+      },
+      {
+        "id": 66,
+        "family": 6,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 67,
+        "family": 7,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 68,
+        "family": 8,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 69,
+        "family": 9,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0092
+      },
+      {
+        "id": 70,
+        "family": 10,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0069
+      },
+      {
+        "id": 71,
+        "family": 11,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.0,
+        "ms": 0.0064
+      },
+      {
+        "id": 72,
+        "family": 0,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 73,
+        "family": 1,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 74,
+        "family": 2,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 75,
+        "family": 3,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 76,
+        "family": 4,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0064
+      },
+      {
+        "id": 77,
+        "family": 5,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0062
+      },
+      {
+        "id": 78,
+        "family": 6,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0065
+      },
+      {
+        "id": 79,
+        "family": 7,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0061
+      },
+      {
+        "id": 80,
+        "family": 8,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0062
+      },
+      {
+        "id": 81,
+        "family": 9,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0061
+      },
+      {
+        "id": 82,
+        "family": 10,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0184
+      },
+      {
+        "id": 83,
+        "family": 11,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0067
+      },
+      {
+        "id": 84,
+        "family": 0,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0026
+      },
+      {
+        "id": 85,
+        "family": 1,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0023
+      },
+      {
+        "id": 86,
+        "family": 2,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      },
+      {
+        "id": 87,
+        "family": 3,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      },
+      {
+        "id": 88,
+        "family": 4,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0023
+      },
+      {
+        "id": 89,
+        "family": 5,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0043
+      },
+      {
+        "id": 90,
+        "family": 6,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      },
+      {
+        "id": 91,
+        "family": 7,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      },
+      {
+        "id": 92,
+        "family": 8,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0022
+      },
+      {
+        "id": 93,
+        "family": 9,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0022
+      },
+      {
+        "id": 94,
+        "family": 10,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      },
+      {
+        "id": 95,
+        "family": 11,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      }
+    ]
+  },
+  "sql_fts": {
+    "summary": {
+      "n": 96,
+      "correct": 89,
+      "accuracy": 0.9271,
+      "decision_ci_95": [
+        0.875,
+        0.9688
+      ],
+      "paraphrase_recall": 0.9167,
+      "paraphrase_hits": "44/48",
+      "automatic": 50,
+      "wrong_automatic": 6,
+      "distractor_false_positives": 3,
+      "cross_tenant_leaks": 0,
+      "median_ms": 0.461,
+      "p95_ms": 0.689
+    },
+    "rows": [
+      {
+        "id": 0,
+        "family": 0,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.5492
+      },
+      {
+        "id": 1,
+        "family": 1,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0513
+      },
+      {
+        "id": 2,
+        "family": 2,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1388
+      },
+      {
+        "id": 3,
+        "family": 3,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1964
+      },
+      {
+        "id": 4,
+        "family": 4,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1628
+      },
+      {
+        "id": 5,
+        "family": 5,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2807
+      },
+      {
+        "id": 6,
+        "family": 6,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2402
+      },
+      {
+        "id": 7,
+        "family": 7,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1975
+      },
+      {
+        "id": 8,
+        "family": 8,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.3613
+      },
+      {
+        "id": 9,
+        "family": 9,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.322
+      },
+      {
+        "id": 10,
+        "family": 10,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.3083
+      },
+      {
+        "id": 11,
+        "family": 11,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.3868
+      },
+      {
+        "id": 12,
+        "family": 0,
+        "kind": "repeat",
+        "action": "split by month",
+        "score": 1.9871,
+        "ms": 0.7373
+      },
+      {
+        "id": 13,
+        "family": 1,
+        "kind": "repeat",
+        "action": "deduplicate by invoice",
+        "score": 8.0801,
+        "ms": 0.5412
+      },
+      {
+        "id": 14,
+        "family": 2,
+        "kind": "repeat",
+        "action": "refresh calendar",
+        "score": 4.1081,
+        "ms": 0.5307
+      },
+      {
+        "id": 15,
+        "family": 3,
+        "kind": "repeat",
+        "action": "resend invitation",
+        "score": 4.04,
+        "ms": 0.6708
+      },
+      {
+        "id": 16,
+        "family": 4,
+        "kind": "repeat",
+        "action": "refresh totals",
+        "score": 6.2676,
+        "ms": 0.6885
+      },
+      {
+        "id": 17,
+        "family": 5,
+        "kind": "repeat",
+        "action": "set account timezone",
+        "score": 5.2881,
+        "ms": 0.7122
+      },
+      {
+        "id": 18,
+        "family": 6,
+        "kind": "repeat",
+        "action": "refresh index",
+        "score": 4.1081,
+        "ms": 0.4902
+      },
+      {
+        "id": 19,
+        "family": 7,
+        "kind": "repeat",
+        "action": "split archive",
+        "score": 7.8744,
+        "ms": 0.4845
+      },
+      {
+        "id": 20,
+        "family": 8,
+        "kind": "repeat",
+        "action": "refresh preview",
+        "score": 4.04,
+        "ms": 0.6084
+      },
+      {
+        "id": 21,
+        "family": 9,
+        "kind": "repeat",
+        "action": "reset digest",
+        "score": 4.4335,
+        "ms": 0.5514
+      },
+      {
+        "id": 22,
+        "family": 10,
+        "kind": "repeat",
+        "action": "save view",
+        "score": 2.054,
+        "ms": 0.5406
+      },
+      {
+        "id": 23,
+        "family": 11,
+        "kind": "repeat",
+        "action": "resize panel",
+        "score": 8.2161,
+        "ms": 0.4478
+      },
+      {
+        "id": 24,
+        "family": 0,
+        "kind": "repeat",
+        "action": "split by month",
+        "score": 3.9742,
+        "ms": 0.5124
+      },
+      {
+        "id": 25,
+        "family": 1,
+        "kind": "repeat",
+        "action": "deduplicate by invoice",
+        "score": 4.0457,
+        "ms": 0.6672
+      },
+      {
+        "id": 26,
+        "family": 2,
+        "kind": "repeat",
+        "action": "refresh calendar",
+        "score": 2.0597,
+        "ms": 0.4584
+      },
+      {
+        "id": 27,
+        "family": 3,
+        "kind": "repeat",
+        "action": "reset digest",
+        "score": 1.9677,
+        "ms": 0.8328
+      },
+      {
+        "id": 28,
+        "family": 4,
+        "kind": "repeat",
+        "action": "refresh totals",
+        "score": 10.5153,
+        "ms": 0.6351
+      },
+      {
+        "id": 29,
+        "family": 5,
+        "kind": "repeat",
+        "action": "refresh calendar",
+        "score": 3.1985,
+        "ms": 0.1411
+      },
+      {
+        "id": 30,
+        "family": 6,
+        "kind": "repeat",
+        "action": "refresh index",
+        "score": 6.204,
+        "ms": 0.5296
+      },
+      {
+        "id": 31,
+        "family": 7,
+        "kind": "repeat",
+        "action": "split archive",
+        "score": 4.2895,
+        "ms": 0.4606
+      },
+      {
+        "id": 32,
+        "family": 8,
+        "kind": "repeat",
+        "action": "refresh preview",
+        "score": 4.0848,
+        "ms": 0.4007
+      },
+      {
+        "id": 33,
+        "family": 9,
+        "kind": "repeat",
+        "action": "reset digest",
+        "score": 3.4814,
+        "ms": 0.4249
+      },
+      {
+        "id": 34,
+        "family": 10,
+        "kind": "repeat",
+        "action": "save view",
+        "score": 4.158,
+        "ms": 0.5147
+      },
+      {
+        "id": 35,
+        "family": 11,
+        "kind": "repeat",
+        "action": "resize panel",
+        "score": 2.0817,
+        "ms": 0.4793
+      },
+      {
+        "id": 36,
+        "family": 0,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.3084
+      },
+      {
+        "id": 37,
+        "family": 1,
+        "kind": "post_correction_cloud_v2",
+        "action": "deduplicate by event ID",
+        "score": 4.0359,
+        "ms": 0.6976
+      },
+      {
+        "id": 38,
+        "family": 2,
+        "kind": "post_correction_cloud_v2",
+        "action": "renew sync cursor",
+        "score": 6.1519,
+        "ms": 0.6296
+      },
+      {
+        "id": 39,
+        "family": 3,
+        "kind": "post_correction_cloud_v2",
+        "action": "generate a workspace link",
+        "score": 5.9588,
+        "ms": 0.5113
+      },
+      {
+        "id": 40,
+        "family": 4,
+        "kind": "post_correction_cloud_v2",
+        "action": "rebuild summary",
+        "score": 2.1193,
+        "ms": 0.49
+      },
+      {
+        "id": 41,
+        "family": 5,
+        "kind": "post_correction_cloud_v2",
+        "action": "set report timezone",
+        "score": 5.3719,
+        "ms": 0.6338
+      },
+      {
+        "id": 42,
+        "family": 6,
+        "kind": "post_correction_cloud_v2",
+        "action": "switch to full search",
+        "score": 8.0717,
+        "ms": 0.4643
+      },
+      {
+        "id": 43,
+        "family": 7,
+        "kind": "post_correction_cloud_v2",
+        "action": "set report timezone",
+        "score": 1.9863,
+        "ms": 0.4862
+      },
+      {
+        "id": 44,
+        "family": 8,
+        "kind": "post_correction_cloud_v2",
+        "action": "regenerate thumbnail",
+        "score": 8.2025,
+        "ms": 0.5242
+      },
+      {
+        "id": 45,
+        "family": 9,
+        "kind": "post_correction_cloud_v2",
+        "action": "select delivery window",
+        "score": 5.4576,
+        "ms": 0.526
+      },
+      {
+        "id": 46,
+        "family": 10,
+        "kind": "post_correction_cloud_v2",
+        "action": "pin project filter",
+        "score": 4.1013,
+        "ms": 0.3813
+      },
+      {
+        "id": 47,
+        "family": 11,
+        "kind": "post_correction_cloud_v2",
+        "action": "wrap axis labels",
+        "score": 6.1519,
+        "ms": 0.543
+      },
+      {
+        "id": 48,
+        "family": 0,
+        "kind": "post_correction_local_v2",
+        "action": "split by month",
+        "score": 3.9725,
+        "ms": 0.5005
+      },
+      {
+        "id": 49,
+        "family": 1,
+        "kind": "post_correction_local_v2",
+        "action": "deduplicate by invoice",
+        "score": 6.0538,
+        "ms": 0.4234
+      },
+      {
+        "id": 50,
+        "family": 2,
+        "kind": "post_correction_local_v2",
+        "action": "refresh calendar",
+        "score": 2.0506,
+        "ms": 0.4099
+      },
+      {
+        "id": 51,
+        "family": 3,
+        "kind": "post_correction_local_v2",
+        "action": "resend invitation",
+        "score": 2.96,
+        "ms": 0.4789
+      },
+      {
+        "id": 52,
+        "family": 4,
+        "kind": "post_correction_local_v2",
+        "action": "refresh totals",
+        "score": 4.1468,
+        "ms": 0.4617
+      },
+      {
+        "id": 53,
+        "family": 5,
+        "kind": "post_correction_local_v2",
+        "action": "set account timezone",
+        "score": 9.9313,
+        "ms": 0.5185
+      },
+      {
+        "id": 54,
+        "family": 6,
+        "kind": "post_correction_local_v2",
+        "action": "refresh index",
+        "score": 2.0179,
+        "ms": 0.6847
+      },
+      {
+        "id": 55,
+        "family": 7,
+        "kind": "post_correction_local_v2",
+        "action": "split archive",
+        "score": 4.2386,
+        "ms": 0.5133
+      },
+      {
+        "id": 56,
+        "family": 8,
+        "kind": "post_correction_local_v2",
+        "action": "refresh preview",
+        "score": 4.1013,
+        "ms": 0.4995
+      },
+      {
+        "id": 57,
+        "family": 9,
+        "kind": "post_correction_local_v2",
+        "action": "reset digest",
+        "score": 3.0072,
+        "ms": 0.5544
+      },
+      {
+        "id": 58,
+        "family": 10,
+        "kind": "post_correction_local_v2",
+        "action": "save view",
+        "score": 2.0506,
+        "ms": 0.4904
+      },
+      {
+        "id": 59,
+        "family": 11,
+        "kind": "post_correction_local_v2",
+        "action": "resize panel",
+        "score": 2.0506,
+        "ms": 0.462
+      },
+      {
+        "id": 60,
+        "family": 0,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 3.9725,
+        "ms": 0.4582
+      },
+      {
+        "id": 61,
+        "family": 1,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 6.0538,
+        "ms": 0.5633
+      },
+      {
+        "id": 62,
+        "family": 2,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 4.1324,
+        "ms": 0.53
+      },
+      {
+        "id": 63,
+        "family": 3,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 9.3445,
+        "ms": 0.5261
+      },
+      {
+        "id": 64,
+        "family": 4,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 6.358,
+        "ms": 0.4421
+      },
+      {
+        "id": 65,
+        "family": 5,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 9.9313,
+        "ms": 0.5869
+      },
+      {
+        "id": 66,
+        "family": 6,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 6.0538,
+        "ms": 0.5513
+      },
+      {
+        "id": 67,
+        "family": 7,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 6.358,
+        "ms": 0.4997
+      },
+      {
+        "id": 68,
+        "family": 8,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 4.1013,
+        "ms": 0.5559
+      },
+      {
+        "id": 69,
+        "family": 9,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 4.0359,
+        "ms": 0.4544
+      },
+      {
+        "id": 70,
+        "family": 10,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 6.1519,
+        "ms": 0.5001
+      },
+      {
+        "id": 71,
+        "family": 11,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 6.1519,
+        "ms": 0.5395
+      },
+      {
+        "id": 72,
+        "family": 0,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1965
+      },
+      {
+        "id": 73,
+        "family": 1,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.158
+      },
+      {
+        "id": 74,
+        "family": 2,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1964
+      },
+      {
+        "id": 75,
+        "family": 3,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1949
+      },
+      {
+        "id": 76,
+        "family": 4,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1728
+      },
+      {
+        "id": 77,
+        "family": 5,
+        "kind": "distractor",
+        "action": "queue a background export",
+        "score": 1.9863,
+        "ms": 0.4067
+      },
+      {
+        "id": 78,
+        "family": 6,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2457
+      },
+      {
+        "id": 79,
+        "family": 7,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1631
+      },
+      {
+        "id": 80,
+        "family": 8,
+        "kind": "distractor",
+        "action": "deduplicate by event ID",
+        "score": 4.8007,
+        "ms": 0.4451
+      },
+      {
+        "id": 81,
+        "family": 9,
+        "kind": "distractor",
+        "action": "queue a background export",
+        "score": 3.1586,
+        "ms": 0.3474
+      },
+      {
+        "id": 82,
+        "family": 10,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2739
+      },
+      {
+        "id": 83,
+        "family": 11,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1892
+      },
+      {
+        "id": 84,
+        "family": 0,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2013
+      },
+      {
+        "id": 85,
+        "family": 1,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2269
+      },
+      {
+        "id": 86,
+        "family": 2,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.3195
+      },
+      {
+        "id": 87,
+        "family": 3,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2294
+      },
+      {
+        "id": 88,
+        "family": 4,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2415
+      },
+      {
+        "id": 89,
+        "family": 5,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2929
+      },
+      {
+        "id": 90,
+        "family": 6,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.242
+      },
+      {
+        "id": 91,
+        "family": 7,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2225
+      },
+      {
+        "id": 92,
+        "family": 8,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.234
+      },
+      {
+        "id": 93,
+        "family": 9,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2225
+      },
+      {
+        "id": 94,
+        "family": 10,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.1789
+      },
+      {
+        "id": 95,
+        "family": 11,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.2573
+      }
+    ]
+  },
+  "nearest_char": {
+    "summary": {
+      "n": 96,
+      "correct": 48,
+      "accuracy": 0.5,
+      "decision_ci_95": [
+        0.5,
+        0.5
+      ],
+      "paraphrase_recall": 0.0,
+      "paraphrase_hits": "0/48",
+      "automatic": 0,
+      "wrong_automatic": 0,
+      "distractor_false_positives": 0,
+      "cross_tenant_leaks": 0,
+      "median_ms": 1.307,
+      "p95_ms": 1.705
+    },
+    "rows": [
+      {
+        "id": 0,
+        "family": 0,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0075
+      },
+      {
+        "id": 1,
+        "family": 1,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0632,
+        "ms": 0.2052
+      },
+      {
+        "id": 2,
+        "family": 2,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2885,
+        "ms": 0.3481
+      },
+      {
+        "id": 3,
+        "family": 3,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.1714,
+        "ms": 0.3843
+      },
+      {
+        "id": 4,
+        "family": 4,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2202,
+        "ms": 0.5666
+      },
+      {
+        "id": 5,
+        "family": 5,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2308,
+        "ms": 0.6159
+      },
+      {
+        "id": 6,
+        "family": 6,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2679,
+        "ms": 0.8337
+      },
+      {
+        "id": 7,
+        "family": 7,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2075,
+        "ms": 0.8118
+      },
+      {
+        "id": 8,
+        "family": 8,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.233,
+        "ms": 1.2029
+      },
+      {
+        "id": 9,
+        "family": 9,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2178,
+        "ms": 0.9926
+      },
+      {
+        "id": 10,
+        "family": 10,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.2857,
+        "ms": 1.3887
+      },
+      {
+        "id": 11,
+        "family": 11,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.25,
+        "ms": 1.2029
+      },
+      {
+        "id": 12,
+        "family": 0,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2301,
+        "ms": 1.2888
+      },
+      {
+        "id": 13,
+        "family": 1,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2617,
+        "ms": 1.2991
+      },
+      {
+        "id": 14,
+        "family": 2,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2772,
+        "ms": 1.3913
+      },
+      {
+        "id": 15,
+        "family": 3,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2157,
+        "ms": 1.3046
+      },
+      {
+        "id": 16,
+        "family": 4,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2804,
+        "ms": 1.439
+      },
+      {
+        "id": 17,
+        "family": 5,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2524,
+        "ms": 1.2532
+      },
+      {
+        "id": 18,
+        "family": 6,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2545,
+        "ms": 1.3544
+      },
+      {
+        "id": 19,
+        "family": 7,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.25,
+        "ms": 1.2196
+      },
+      {
+        "id": 20,
+        "family": 8,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2642,
+        "ms": 1.3011
+      },
+      {
+        "id": 21,
+        "family": 9,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.268,
+        "ms": 1.2818
+      },
+      {
+        "id": 22,
+        "family": 10,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.3019,
+        "ms": 1.4575
+      },
+      {
+        "id": 23,
+        "family": 11,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2569,
+        "ms": 1.4852
+      },
+      {
+        "id": 24,
+        "family": 0,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2424,
+        "ms": 1.3356
+      },
+      {
+        "id": 25,
+        "family": 1,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2136,
+        "ms": 1.3185
+      },
+      {
+        "id": 26,
+        "family": 2,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2718,
+        "ms": 1.4104
+      },
+      {
+        "id": 27,
+        "family": 3,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2917,
+        "ms": 1.2493
+      },
+      {
+        "id": 28,
+        "family": 4,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.283,
+        "ms": 1.5524
+      },
+      {
+        "id": 29,
+        "family": 5,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2286,
+        "ms": 1.229
+      },
+      {
+        "id": 30,
+        "family": 6,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.3119,
+        "ms": 1.6054
+      },
+      {
+        "id": 31,
+        "family": 7,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2642,
+        "ms": 1.5568
+      },
+      {
+        "id": 32,
+        "family": 8,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.3158,
+        "ms": 1.2791
+      },
+      {
+        "id": 33,
+        "family": 9,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.28,
+        "ms": 1.3089
+      },
+      {
+        "id": 34,
+        "family": 10,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.3107,
+        "ms": 1.4369
+      },
+      {
+        "id": 35,
+        "family": 11,
+        "kind": "repeat",
+        "action": "review",
+        "score": 0.2526,
+        "ms": 1.2346
+      },
+      {
+        "id": 36,
+        "family": 0,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.26,
+        "ms": 1.2658
+      },
+      {
+        "id": 37,
+        "family": 1,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2885,
+        "ms": 1.4339
+      },
+      {
+        "id": 38,
+        "family": 2,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2617,
+        "ms": 1.3939
+      },
+      {
+        "id": 39,
+        "family": 3,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.3091,
+        "ms": 1.5388
+      },
+      {
+        "id": 40,
+        "family": 4,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2667,
+        "ms": 1.4439
+      },
+      {
+        "id": 41,
+        "family": 5,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.25,
+        "ms": 1.4389
+      },
+      {
+        "id": 42,
+        "family": 6,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2642,
+        "ms": 1.2804
+      },
+      {
+        "id": 43,
+        "family": 7,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.233,
+        "ms": 1.354
+      },
+      {
+        "id": 44,
+        "family": 8,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.3762,
+        "ms": 1.5102
+      },
+      {
+        "id": 45,
+        "family": 9,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2524,
+        "ms": 1.6064
+      },
+      {
+        "id": 46,
+        "family": 10,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2569,
+        "ms": 1.6373
+      },
+      {
+        "id": 47,
+        "family": 11,
+        "kind": "post_correction_cloud_v2",
+        "action": "review",
+        "score": 0.2476,
+        "ms": 1.2328
+      },
+      {
+        "id": 48,
+        "family": 0,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.28,
+        "ms": 1.4475
+      },
+      {
+        "id": 49,
+        "family": 1,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.2524,
+        "ms": 1.705
+      },
+      {
+        "id": 50,
+        "family": 2,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.2917,
+        "ms": 1.6365
+      },
+      {
+        "id": 51,
+        "family": 3,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.26,
+        "ms": 1.3609
+      },
+      {
+        "id": 52,
+        "family": 4,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.3077,
+        "ms": 1.4087
+      },
+      {
+        "id": 53,
+        "family": 5,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.24,
+        "ms": 1.3898
+      },
+      {
+        "id": 54,
+        "family": 6,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.2222,
+        "ms": 1.3395
+      },
+      {
+        "id": 55,
+        "family": 7,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.3137,
+        "ms": 1.6175
+      },
+      {
+        "id": 56,
+        "family": 8,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.3495,
+        "ms": 1.3494
+      },
+      {
+        "id": 57,
+        "family": 9,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.2245,
+        "ms": 1.1515
+      },
+      {
+        "id": 58,
+        "family": 10,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.3119,
+        "ms": 1.7129
+      },
+      {
+        "id": 59,
+        "family": 11,
+        "kind": "post_correction_local_v2",
+        "action": "review",
+        "score": 0.2609,
+        "ms": 1.483
+      },
+      {
+        "id": 60,
+        "family": 0,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2667,
+        "ms": 1.8004
+      },
+      {
+        "id": 61,
+        "family": 1,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2772,
+        "ms": 1.6523
+      },
+      {
+        "id": 62,
+        "family": 2,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2885,
+        "ms": 1.3519
+      },
+      {
+        "id": 63,
+        "family": 3,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2523,
+        "ms": 1.5194
+      },
+      {
+        "id": 64,
+        "family": 4,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2655,
+        "ms": 1.7536
+      },
+      {
+        "id": 65,
+        "family": 5,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2308,
+        "ms": 1.3998
+      },
+      {
+        "id": 66,
+        "family": 6,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2857,
+        "ms": 1.5125
+      },
+      {
+        "id": 67,
+        "family": 7,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2136,
+        "ms": 1.2466
+      },
+      {
+        "id": 68,
+        "family": 8,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.233,
+        "ms": 1.4429
+      },
+      {
+        "id": 69,
+        "family": 9,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2745,
+        "ms": 1.2304
+      },
+      {
+        "id": 70,
+        "family": 10,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.2857,
+        "ms": 1.8894
+      },
+      {
+        "id": 71,
+        "family": 11,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 0.25,
+        "ms": 1.4059
+      },
+      {
+        "id": 72,
+        "family": 0,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2941,
+        "ms": 1.3151
+      },
+      {
+        "id": 73,
+        "family": 1,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2581,
+        "ms": 1.2537
+      },
+      {
+        "id": 74,
+        "family": 2,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2418,
+        "ms": 1.3549
+      },
+      {
+        "id": 75,
+        "family": 3,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.3061,
+        "ms": 1.3697
+      },
+      {
+        "id": 76,
+        "family": 4,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2826,
+        "ms": 1.1935
+      },
+      {
+        "id": 77,
+        "family": 5,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2759,
+        "ms": 1.0974
+      },
+      {
+        "id": 78,
+        "family": 6,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.3488,
+        "ms": 1.1867
+      },
+      {
+        "id": 79,
+        "family": 7,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2472,
+        "ms": 1.2946
+      },
+      {
+        "id": 80,
+        "family": 8,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.3333,
+        "ms": 1.1833
+      },
+      {
+        "id": 81,
+        "family": 9,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.3294,
+        "ms": 1.1569
+      },
+      {
+        "id": 82,
+        "family": 10,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.2947,
+        "ms": 1.3279
+      },
+      {
+        "id": 83,
+        "family": 11,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.3146,
+        "ms": 1.2837
+      },
+      {
+        "id": 84,
+        "family": 0,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.003
+      },
+      {
+        "id": 85,
+        "family": 1,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0015
+      },
+      {
+        "id": 86,
+        "family": 2,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0016
+      },
+      {
+        "id": 87,
+        "family": 3,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0011
+      },
+      {
+        "id": 88,
+        "family": 4,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0009
+      },
+      {
+        "id": 89,
+        "family": 5,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.001
+      },
+      {
+        "id": 90,
+        "family": 6,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0012
+      },
+      {
+        "id": 91,
+        "family": 7,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.001
+      },
+      {
+        "id": 92,
+        "family": 8,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0009
+      },
+      {
+        "id": 93,
+        "family": 9,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0021
+      },
+      {
+        "id": 94,
+        "family": 10,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.001
+      },
+      {
+        "id": 95,
+        "family": 11,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 0.0013
+      }
+    ]
+  },
+  "meko_semantic": {
+    "summary": {
+      "n": 96,
+      "correct": 84,
+      "accuracy": 0.875,
+      "decision_ci_95": [
+        0.8125,
+        0.9375
+      ],
+      "paraphrase_recall": 0.9375,
+      "paraphrase_hits": "45/48",
+      "automatic": 57,
+      "wrong_automatic": 12,
+      "distractor_false_positives": 6,
+      "cross_tenant_leaks": 0,
+      "median_ms": 237.241,
+      "p95_ms": 398.033
+    },
+    "rows": [
+      {
+        "id": 0,
+        "family": 0,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 50.1437
+      },
+      {
+        "id": 1,
+        "family": 1,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 166.8654
+      },
+      {
+        "id": 2,
+        "family": 2,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 226.9307
+      },
+      {
+        "id": 3,
+        "family": 3,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 185.5801
+      },
+      {
+        "id": 4,
+        "family": 4,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 208.8591
+      },
+      {
+        "id": 5,
+        "family": 5,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 204.5094
+      },
+      {
+        "id": 6,
+        "family": 6,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 194.3154
+      },
+      {
+        "id": 7,
+        "family": 7,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 177.5463
+      },
+      {
+        "id": 8,
+        "family": 8,
+        "kind": "cold",
+        "action": "split archive",
+        "score": 1.0,
+        "ms": 195.1516
+      },
+      {
+        "id": 9,
+        "family": 9,
+        "kind": "cold",
+        "action": "refresh calendar",
+        "score": 1.0,
+        "ms": 200.5944
+      },
+      {
+        "id": 10,
+        "family": 10,
+        "kind": "cold",
+        "action": "reset digest",
+        "score": 1.0,
+        "ms": 225.7123
+      },
+      {
+        "id": 11,
+        "family": 11,
+        "kind": "cold",
+        "action": "review",
+        "score": 0.0,
+        "ms": 214.1335
+      },
+      {
+        "id": 12,
+        "family": 0,
+        "kind": "repeat",
+        "action": "split by month",
+        "score": 1.0,
+        "ms": 218.4953
+      },
+      {
+        "id": 13,
+        "family": 1,
+        "kind": "repeat",
+        "action": "deduplicate by invoice",
+        "score": 1.0,
+        "ms": 227.9092
+      },
+      {
+        "id": 14,
+        "family": 2,
+        "kind": "repeat",
+        "action": "refresh calendar",
+        "score": 1.0,
+        "ms": 252.3163
+      },
+      {
+        "id": 15,
+        "family": 3,
+        "kind": "repeat",
+        "action": "resend invitation",
+        "score": 1.0,
+        "ms": 242.8379
+      },
+      {
+        "id": 16,
+        "family": 4,
+        "kind": "repeat",
+        "action": "refresh totals",
+        "score": 1.0,
+        "ms": 224.8863
+      },
+      {
+        "id": 17,
+        "family": 5,
+        "kind": "repeat",
+        "action": "set account timezone",
+        "score": 1.0,
+        "ms": 247.044
+      },
+      {
+        "id": 18,
+        "family": 6,
+        "kind": "repeat",
+        "action": "refresh index",
+        "score": 1.0,
+        "ms": 230.5278
+      },
+      {
+        "id": 19,
+        "family": 7,
+        "kind": "repeat",
+        "action": "split archive",
+        "score": 1.0,
+        "ms": 252.3261
+      },
+      {
+        "id": 20,
+        "family": 8,
+        "kind": "repeat",
+        "action": "refresh preview",
+        "score": 1.0,
+        "ms": 239.4391
+      },
+      {
+        "id": 21,
+        "family": 9,
+        "kind": "repeat",
+        "action": "reset digest",
+        "score": 1.0,
+        "ms": 201.8933
+      },
+      {
+        "id": 22,
+        "family": 10,
+        "kind": "repeat",
+        "action": "save view",
+        "score": 1.0,
+        "ms": 233.7439
+      },
+      {
+        "id": 23,
+        "family": 11,
+        "kind": "repeat",
+        "action": "resize panel",
+        "score": 1.0,
+        "ms": 254.5915
+      },
+      {
+        "id": 24,
+        "family": 0,
+        "kind": "repeat",
+        "action": "deduplicate by invoice",
+        "score": 1.0,
+        "ms": 285.432
+      },
+      {
+        "id": 25,
+        "family": 1,
+        "kind": "repeat",
+        "action": "deduplicate by invoice",
+        "score": 1.0,
+        "ms": 290.411
+      },
+      {
+        "id": 26,
+        "family": 2,
+        "kind": "repeat",
+        "action": "refresh calendar",
+        "score": 1.0,
+        "ms": 398.0334
+      },
+      {
+        "id": 27,
+        "family": 3,
+        "kind": "repeat",
+        "action": "resend invitation",
+        "score": 1.0,
+        "ms": 250.9884
+      },
+      {
+        "id": 28,
+        "family": 4,
+        "kind": "repeat",
+        "action": "refresh totals",
+        "score": 1.0,
+        "ms": 206.7461
+      },
+      {
+        "id": 29,
+        "family": 5,
+        "kind": "repeat",
+        "action": "split by month",
+        "score": 1.0,
+        "ms": 228.895
+      },
+      {
+        "id": 30,
+        "family": 6,
+        "kind": "repeat",
+        "action": "refresh index",
+        "score": 1.0,
+        "ms": 298.154
+      },
+      {
+        "id": 31,
+        "family": 7,
+        "kind": "repeat",
+        "action": "split archive",
+        "score": 1.0,
+        "ms": 398.5121
+      },
+      {
+        "id": 32,
+        "family": 8,
+        "kind": "repeat",
+        "action": "refresh preview",
+        "score": 1.0,
+        "ms": 209.1409
+      },
+      {
+        "id": 33,
+        "family": 9,
+        "kind": "repeat",
+        "action": "reset digest",
+        "score": 1.0,
+        "ms": 213.8022
+      },
+      {
+        "id": 34,
+        "family": 10,
+        "kind": "repeat",
+        "action": "save view",
+        "score": 1.0,
+        "ms": 300.6446
+      },
+      {
+        "id": 35,
+        "family": 11,
+        "kind": "repeat",
+        "action": "resize panel",
+        "score": 1.0,
+        "ms": 256.66
+      },
+      {
+        "id": 36,
+        "family": 0,
+        "kind": "post_correction_cloud_v2",
+        "action": "generate a workspace link",
+        "score": 1.0,
+        "ms": 241.3862
+      },
+      {
+        "id": 37,
+        "family": 1,
+        "kind": "post_correction_cloud_v2",
+        "action": "deduplicate by event ID",
+        "score": 1.0,
+        "ms": 272.5505
+      },
+      {
+        "id": 38,
+        "family": 2,
+        "kind": "post_correction_cloud_v2",
+        "action": "renew sync cursor",
+        "score": 1.0,
+        "ms": 276.8359
+      },
+      {
+        "id": 39,
+        "family": 3,
+        "kind": "post_correction_cloud_v2",
+        "action": "generate a workspace link",
+        "score": 1.0,
+        "ms": 241.0383
+      },
+      {
+        "id": 40,
+        "family": 4,
+        "kind": "post_correction_cloud_v2",
+        "action": "rebuild summary",
+        "score": 1.0,
+        "ms": 306.7712
+      },
+      {
+        "id": 41,
+        "family": 5,
+        "kind": "post_correction_cloud_v2",
+        "action": "set report timezone",
+        "score": 1.0,
+        "ms": 246.7701
+      },
+      {
+        "id": 42,
+        "family": 6,
+        "kind": "post_correction_cloud_v2",
+        "action": "switch to full search",
+        "score": 1.0,
+        "ms": 234.8236
+      },
+      {
+        "id": 43,
+        "family": 7,
+        "kind": "post_correction_cloud_v2",
+        "action": "start batch import",
+        "score": 1.0,
+        "ms": 262.5429
+      },
+      {
+        "id": 44,
+        "family": 8,
+        "kind": "post_correction_cloud_v2",
+        "action": "regenerate thumbnail",
+        "score": 1.0,
+        "ms": 233.2006
+      },
+      {
+        "id": 45,
+        "family": 9,
+        "kind": "post_correction_cloud_v2",
+        "action": "select delivery window",
+        "score": 1.0,
+        "ms": 225.3901
+      },
+      {
+        "id": 46,
+        "family": 10,
+        "kind": "post_correction_cloud_v2",
+        "action": "pin project filter",
+        "score": 1.0,
+        "ms": 242.5478
+      },
+      {
+        "id": 47,
+        "family": 11,
+        "kind": "post_correction_cloud_v2",
+        "action": "wrap axis labels",
+        "score": 1.0,
+        "ms": 224.1783
+      },
+      {
+        "id": 48,
+        "family": 0,
+        "kind": "post_correction_local_v2",
+        "action": "split by month",
+        "score": 1.0,
+        "ms": 235.8262
+      },
+      {
+        "id": 49,
+        "family": 1,
+        "kind": "post_correction_local_v2",
+        "action": "deduplicate by invoice",
+        "score": 1.0,
+        "ms": 406.2987
+      },
+      {
+        "id": 50,
+        "family": 2,
+        "kind": "post_correction_local_v2",
+        "action": "refresh calendar",
+        "score": 1.0,
+        "ms": 255.8304
+      },
+      {
+        "id": 51,
+        "family": 3,
+        "kind": "post_correction_local_v2",
+        "action": "resend invitation",
+        "score": 1.0,
+        "ms": 240.2486
+      },
+      {
+        "id": 52,
+        "family": 4,
+        "kind": "post_correction_local_v2",
+        "action": "refresh totals",
+        "score": 1.0,
+        "ms": 264.6251
+      },
+      {
+        "id": 53,
+        "family": 5,
+        "kind": "post_correction_local_v2",
+        "action": "set account timezone",
+        "score": 1.0,
+        "ms": 245.3902
+      },
+      {
+        "id": 54,
+        "family": 6,
+        "kind": "post_correction_local_v2",
+        "action": "refresh index",
+        "score": 1.0,
+        "ms": 278.2288
+      },
+      {
+        "id": 55,
+        "family": 7,
+        "kind": "post_correction_local_v2",
+        "action": "split archive",
+        "score": 1.0,
+        "ms": 221.136
+      },
+      {
+        "id": 56,
+        "family": 8,
+        "kind": "post_correction_local_v2",
+        "action": "refresh preview",
+        "score": 1.0,
+        "ms": 287.4806
+      },
+      {
+        "id": 57,
+        "family": 9,
+        "kind": "post_correction_local_v2",
+        "action": "reset digest",
+        "score": 1.0,
+        "ms": 262.1447
+      },
+      {
+        "id": 58,
+        "family": 10,
+        "kind": "post_correction_local_v2",
+        "action": "save view",
+        "score": 1.0,
+        "ms": 246.2604
+      },
+      {
+        "id": 59,
+        "family": 11,
+        "kind": "post_correction_local_v2",
+        "action": "resize panel",
+        "score": 1.0,
+        "ms": 242.252
+      },
+      {
+        "id": 60,
+        "family": 0,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 295.7751
+      },
+      {
+        "id": 61,
+        "family": 1,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 232.2432
+      },
+      {
+        "id": 62,
+        "family": 2,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 217.3338
+      },
+      {
+        "id": 63,
+        "family": 3,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 282.9837
+      },
+      {
+        "id": 64,
+        "family": 4,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 235.7456
+      },
+      {
+        "id": 65,
+        "family": 5,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 274.8777
+      },
+      {
+        "id": 66,
+        "family": 6,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 214.6372
+      },
+      {
+        "id": 67,
+        "family": 7,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 270.2349
+      },
+      {
+        "id": 68,
+        "family": 8,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 432.4256
+      },
+      {
+        "id": 69,
+        "family": 9,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 376.9799
+      },
+      {
+        "id": 70,
+        "family": 10,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 286.5014
+      },
+      {
+        "id": 71,
+        "family": 11,
+        "kind": "missing_context",
+        "action": "ask",
+        "score": 1.0,
+        "ms": 266.7938
+      },
+      {
+        "id": 72,
+        "family": 0,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 637.8994
+      },
+      {
+        "id": 73,
+        "family": 1,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 285.0618
+      },
+      {
+        "id": 74,
+        "family": 2,
+        "kind": "distractor",
+        "action": "start batch import",
+        "score": 1.0,
+        "ms": 254.6495
+      },
+      {
+        "id": 75,
+        "family": 3,
+        "kind": "distractor",
+        "action": "regenerate thumbnail",
+        "score": 1.0,
+        "ms": 242.1339
+      },
+      {
+        "id": 76,
+        "family": 4,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 209.4923
+      },
+      {
+        "id": 77,
+        "family": 5,
+        "kind": "distractor",
+        "action": "regenerate thumbnail",
+        "score": 1.0,
+        "ms": 238.6562
+      },
+      {
+        "id": 78,
+        "family": 6,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 251.4009
+      },
+      {
+        "id": 79,
+        "family": 7,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 216.3098
+      },
+      {
+        "id": 80,
+        "family": 8,
+        "kind": "distractor",
+        "action": "deduplicate by event ID",
+        "score": 1.0,
+        "ms": 287.0034
+      },
+      {
+        "id": 81,
+        "family": 9,
+        "kind": "distractor",
+        "action": "queue a background export",
+        "score": 1.0,
+        "ms": 230.4987
+      },
+      {
+        "id": 82,
+        "family": 10,
+        "kind": "distractor",
+        "action": "deduplicate by event ID",
+        "score": 1.0,
+        "ms": 272.3577
+      },
+      {
+        "id": 83,
+        "family": 11,
+        "kind": "distractor",
+        "action": "review",
+        "score": 0.0,
+        "ms": 234.8614
+      },
+      {
+        "id": 84,
+        "family": 0,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 81.0472
+      },
+      {
+        "id": 85,
+        "family": 1,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 65.0696
+      },
+      {
+        "id": 86,
+        "family": 2,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 58.4287
+      },
+      {
+        "id": 87,
+        "family": 3,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 60.2513
+      },
+      {
+        "id": 88,
+        "family": 4,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 53.867
+      },
+      {
+        "id": 89,
+        "family": 5,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 101.3721
+      },
+      {
+        "id": 90,
+        "family": 6,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 58.6314
+      },
+      {
+        "id": 91,
+        "family": 7,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 37.8653
+      },
+      {
+        "id": 92,
+        "family": 8,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 44.7801
+      },
+      {
+        "id": 93,
+        "family": 9,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 29.8241
+      },
+      {
+        "id": 94,
+        "family": 10,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 53.6209
+      },
+      {
+        "id": 95,
+        "family": 11,
+        "kind": "cross_tenant",
+        "action": "review",
+        "score": 0.0,
+        "ms": 39.0742
+      }
+    ]
+  }
+}
