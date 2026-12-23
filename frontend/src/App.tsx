@@ -1,4 +1,6 @@
 import { Disposition } from './Disposition';
+import { Guide } from './Guide';
+import { LiveMekoView } from './LiveMekoView';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createHttpClient, mockClient, type Scenario } from './api';
 import type { FixRecallClient, Snapshot } from './model';
@@ -9,11 +11,21 @@ const pages = {
   trace: {name:'Decision Trace', icon:'trace', sector:'EVIDENCE', description:'See what the agent considered, why it made a decision, and what the reply actually used.'},
   review: {name:'Correction Review', icon:'review', sector:'REVISION', description:'Review the change, its approval evidence, and where the replacement applies.'},
   impact: {name:'Resolution Impact Map', icon:'impact', sector:'HISTORICAL AUDIT', description:'Separate confirmed exposure from evidence gaps, excluded controls, and later replies.'},
+  guide: {name:'How It Works & Math', icon:'guide', sector:'EXPLAINER & MATH', description:'Animated plain-language walkthrough of FixRecall, the live Meko memory hook, and the four mathematical safeguards.'},
+  live: {name:'Live Meko Hook', icon:'live', sector:'LIVE SANDBOX', description:'Run real MCP and REST calls against the local Meko daemon: provision Datapacks, sync fixes, test the math gate, and revoke stale memories.'},
 } as const;
 type Page = keyof typeof pages;
 type Result = {source: FixRecallClient; attempt: number} & ({kind:'ready'; snapshot: Snapshot} | {kind:'error'});
 function Glyph({kind}: {kind: string}) {
-  const paths: Record<string,string> = {brand:'M12 3 4 7v5c0 5 5 8 8 9 3-1 8-4 8-9V7l-8-4Zm-3 9 2 2 4-4',overview:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',trace:'M5 5h3m4 0h7M5 12h3m4 0h7M5 19h3m4 0h7',review:'M6 3h9l4 4v14H6zM9 13l2 2 4-4',impact:'M12 4v6m0 0H5v6m7-6h7v6M3 16h4v4H3zM17 16h4v4h-4z'};
+  const paths: Record<string,string> = {
+    brand:'M12 3 4 7v5c0 5 5 8 8 9 3-1 8-4 8-9V7l-8-4Zm-3 9 2 2 4-4',
+    overview:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    trace:'M5 5h3m4 0h7M5 12h3m4 0h7M5 19h3m4 0h7',
+    review:'M6 3h9l4 4v14H6zM9 13l2 2 4-4',
+    impact:'M12 4v6m0 0H5v6m7-6h7v6M3 16h4v4H3zM17 16h4v4h-4z',
+    guide:'M12 6.5a4.5 4.5 0 0 0-4.5 4.5c0 1.8 1 3.3 2.5 4v2h4v-2c1.5-.7 2.5-2.2 2.5-4A4.5 4.5 0 0 0 12 6.5ZM9.5 20h5M12 3v1',
+    live:'M4 12h4l2-5 4 10 2-5h4',
+  };
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[kind]}/></svg>;
 }
 export function App({client}: {client?: FixRecallClient}) {
@@ -53,7 +65,7 @@ export function App({client}: {client?: FixRecallClient}) {
       <header className="topbar"><div className="tenant"><span className="tenant-mark" aria-hidden="true">{snapshot?.tenant.name.charAt(0) ?? '–'}</span><div><strong>{snapshot?.tenant.name ?? 'Workspace'}</strong><small>{snapshot?.tenant.id ?? 'No snapshot loaded'}</small></div></div><div className="top-actions">{demo ? <><span className="demo-label"><span className="status-dot" aria-hidden="true"/> Synthetic demo</span><label className="scenario">Scenario <select value={scenario} onChange={e => {setTicket(''); setScenario(e.target.value as Scenario);}}><option value="demo">Export case</option><option value="empty">Empty tenant</option><option value="error">Load failure</option></select></label></> : <span className="demo-label">Saved replay</span>}</div></header>
       <main id="main" tabIndex={-1}>
         <div className="page-intro"><div className="eyebrow">FIXRECALL / {pages[page].sector}</div><h1 ref={heading} tabIndex={-1}>{pages[page].name}</h1><p>{pages[page].description}</p></div>
-        {!active ? <State title="Loading workspace" kind="loading">Fetching the tenant snapshot.</State> : active.kind === 'error' ? <State title="Workspace unavailable" kind="error"><p>FixRecall could not load the snapshot. No ticket or correction data is being shown.</p><button className="action" type="button" onClick={() => retry(n => n+1)}>Retry</button></State> : snapshot && <>
+        {page === 'guide' ? <Guide onOpenLive={() => navigate('live')}/> : page === 'live' ? <LiveMekoView httpEnabled={http}/> : !active ? <State title="Loading workspace" kind="loading">Fetching the tenant snapshot.</State> : active.kind === 'error' ? <State title="Workspace unavailable" kind="error"><p>FixRecall could not load the snapshot. No ticket or correction data is being shown.</p><button className="action" type="button" onClick={() => retry(n => n+1)}>Retry</button></State> : snapshot && <>
           {page === 'overview' && <Overview snapshot={snapshot} open={open} impact={() => navigate('impact')}/>}
           {page === 'trace' && <Decision snapshot={snapshot} ticket={selected} select={setTicket}/>}
           {http && page === "trace" && selected && <Disposition key={selected.id} ticket={selected}/>}

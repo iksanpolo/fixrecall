@@ -69,6 +69,9 @@ def create_app(db_path=None, *, meko=None, admin_token=None, tenant_tokens=None)
     if len(set(tokens)) != len(tokens):
         raise ValueError("Credentials must be distinct")
     app = FastAPI(title="FixRecall", version="0.1.0")
+    app.state.db = db
+    app.state.meko = meko
+    app.state.workflow = workflow
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, error: RequestValidationError):

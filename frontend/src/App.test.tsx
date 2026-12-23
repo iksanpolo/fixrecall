@@ -48,3 +48,23 @@ it('does not present a pending correction as active', async () => {
   expect(screen.getByText('Correction is not active')).toBeTruthy();
   expect(screen.queryByRole('region',{name:'Confirmed affected'})).toBeNull();
 });
+
+it('renders the animated How It Works & Math guide and updates the expected-loss gate interactively', async () => {
+  show();
+  fireEvent.click(await screen.findByRole('button', {name: 'How It Works & Math'}));
+  expect(screen.getByRole('heading', {name: 'How It Works & Math'})).toBeTruthy();
+  expect(screen.getByText('AUTO-ACCEPT')).toBeTruthy();
+  const sliders = screen.getAllByRole('slider');
+  fireEvent.change(sliders[0], {target: {value: '0.70'}});
+  fireEvent.change(sliders[1], {target: {value: '5'}});
+  fireEvent.change(sliders[2], {target: {value: '1.5'}});
+  expect(screen.getByText('AUTO-ACCEPT')).toBeTruthy();
+  fireEvent.change(sliders[0], {target: {value: '0.60'}});
+  expect(screen.getByText('HOLD FOR HUMAN REVIEW')).toBeTruthy();
+});
+
+it('shows static preview notice on Live Meko Hook when not in http mode', async () => {
+  show();
+  fireEvent.click(await screen.findByRole('button', {name: 'Live Meko Hook'}));
+  expect(screen.getByText('Static preview mode')).toBeTruthy();
+});

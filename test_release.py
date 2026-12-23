@@ -182,3 +182,30 @@ def test_paraphrase_benchmark_fixture_and_offline_arms():
         assert summary["n"] == 96
         assert summary["cross_tenant_leaks"] == 0
 
+
+def test_live_sandbox_bridge(tmp_path):
+    client = TestClient(build(tmp_path / "sandbox.sqlite"))
+    status = client.get("/api/live/status").json()
+    assert status["mode"] == "fake_meko"
+    assert status["tenant"] is None
+    qs = client.post("/api/live/quickstart").json()
+    assert qs["tenant"]["tenant_id"] == "sandbox"
+    assert len(qs["revisions"]) == 1
+    assert qs["revisions"][0]["status"] == "active"
+    assert len(qs["replies"]) == 1
+    old_id = qs["revisions"][0]["revision_id"]
+    corr = client.post(
+        "/api/live/revisions",
+        json={
+            "fix_id": "csv-export",
+            "version": "v2",
+            "environment": "cloud",
+            "answer": "Enable background export jobs in Cloud v2 settings.",
+            "parent_revision_id": old_id,
+            "auto_sync": True,
+        },
+    ).json()
+    assert corr["revision"]["status"] == "active"
+    assert len(corr["state"]["review_queue"]) == 1
+    assert corr["state"]["review_queue"][0]["classification"] == "affected"
+

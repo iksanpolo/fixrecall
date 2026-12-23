@@ -1,12 +1,15 @@
 """Local-only synthetic review workspace. Never send a customer reply."""
 
 from pathlib import Path
-import sqlite3, json
+import sqlite3, json, os
+from uuid import uuid4
 from fastapi import HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
 from backend.app import create_app
+from backend.contracts import DecisionRequest, ReplyCreate, RevisionCreate, Tenant, TicketCreate
+from backend.meko import LiveMeko, MekoError
 from backend.safety import audit_exposure
 from replay import fixture
 
@@ -119,12 +122,141 @@ class Review(BaseModel):
     revision: Literal["rev-02"]
 
 
+class LiveRevisionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    fix_id: str = Field(min_length=1, max_length=64)
+    version: str = Field(min_length=1, max_length=64)
+    environment: str = Field(min_length=1, max_length=64)
+    answer: str = Field(min_length=3, max_length=500)
+    approved_by: str = Field(default="local-engineer", min_length=1, max_length=64)
+    parent_revision_id: str | None = None
+    auto_sync: bool = True
+
+
+class LiveTicketInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    ticket_id: str = Field(min_length=1, max_length=64)
+    symptoms: str = Field(min_length=3, max_length=500)
+    version: str | None = None
+    environment: str | None = None
+
+
+class LiveDecideInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    fix_id: str = Field(min_length=1, max_length=64)
+    revision_id: str = Field(min_length=1, max_length=64)
+    answer: str = Field(min_length=1, max_length=500)
+    p_correct: float | None = Field(default=0.95, ge=0.0, le=1.0)
+    wrong_cost: float = Field(default=5.0, gt=0.0)
+    review_cost: float = Field(default=1.0, ge=0.0)
+
+
+class LiveReplyInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    usage: Literal["used", "not_used"] | None = "used"
+    trace_id: str | None = None
+    revision_id: str | None = None
+    confirmed_answer: str | None = None
+    version: str | None = None
+    environment: str | None = None
+
+
 def build(path="demo.sqlite"):
+    if path == "demo.sqlite" and os.environ.get("FIXRECALL_DB"):
+        path = os.environ["FIXRECALL_DB"]
     app = create_app(path)
+    storage = app.state.db
+    meko = app.state.meko
+    workflow = app.state.workflow
+    sandbox_tenant_id = "sandbox"
+
     with sqlite3.connect(path) as db:
         db.execute(
             "CREATE TABLE IF NOT EXISTS demo_reviews(ticket TEXT PRIMARY KEY, outcome TEXT,reason TEXT,revision TEXT,actor TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP)"
         )
+
+    def _get_sandbox_tenant() -> Tenant | None:
+        with storage.transaction() as conn:
+            row = conn.execute(
+                "SELECT * FROM tenants WHERE tenant_id=?", (sandbox_tenant_id,)
+            ).fetchone()
+        return Tenant(**row) if row is not None else None
+
+    def _ensure_sandbox_tenant() -> Tenant:
+        existing = _get_sandbox_tenant()
+        if existing is not None:
+            return existing
+        try:
+            pack = meko.create_datapack(f"{sandbox_tenant_id}-{uuid4().hex[:8]}")
+        except MekoError:
+            raise HTTPException(503, "Meko datapack provisioning unavailable") from None
+        with storage.transaction(write=True) as conn:
+            conn.execute(
+                "INSERT OR IGNORE INTO tenants VALUES (?, ?)", (sandbox_tenant_id, pack)
+            )
+            row = conn.execute(
+                "SELECT * FROM tenants WHERE tenant_id=?", (sandbox_tenant_id,)
+            ).fetchone()
+        return Tenant(**row)
+
+    def _sandbox_state():
+        tenant = _get_sandbox_tenant()
+        is_live = isinstance(meko, LiveMeko)
+        if tenant is None:
+            return {
+                "mode": "live_meko" if is_live else "fake_meko",
+                "meko_connected": is_live,
+                "tenant": None,
+                "revisions": [],
+                "tickets": [],
+                "traces": [],
+                "replies": [],
+                "review_queue": [],
+            }
+        with storage.transaction() as conn:
+            revs = [
+                {
+                    **dict(r),
+                    "evidence_refs": json.loads(r["evidence_refs"]),
+                }
+                for r in conn.execute(
+                    """SELECT r.*, o.state AS sync_status, o.step AS sync_step
+                       FROM revisions r JOIN outbox o USING (tenant_id, revision_id)
+                       WHERE r.tenant_id=? ORDER BY r.created_at DESC""",
+                    (tenant.tenant_id,),
+                )
+            ]
+            tickets = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM tickets WHERE tenant_id=? ORDER BY rowid DESC",
+                    (tenant.tenant_id,),
+                )
+            ]
+            traces = [
+                json.loads(r["payload"])
+                for r in conn.execute(
+                    "SELECT payload FROM traces WHERE tenant_id=? ORDER BY rowid DESC LIMIT 20",
+                    (tenant.tenant_id,),
+                )
+            ]
+            replies = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM replies WHERE tenant_id=? ORDER BY created_at DESC",
+                    (tenant.tenant_id,),
+                )
+            ]
+        return {
+            "mode": "live_meko" if is_live else "fake_meko",
+            "meko_connected": is_live,
+            "tenant": tenant.model_dump(),
+            "revisions": revs,
+            "tickets": tickets,
+            "traces": traces,
+            "replies": replies,
+            "review_queue": workflow.review_queue(tenant.tenant_id),
+        }
 
     @app.get("/api/snapshot")
     def workspace():
@@ -158,6 +290,157 @@ def build(path="demo.sqlite"):
         except sqlite3.IntegrityError:
             raise HTTPException(409, "Already reviewed")
         return {"saved": True}
+
+    @app.get("/api/live/status")
+    def live_status():
+        return _sandbox_state()
+
+    @app.post("/api/live/provision")
+    def live_provision():
+        _ensure_sandbox_tenant()
+        return _sandbox_state()
+
+    @app.post("/api/live/revisions")
+    def live_publish_revision(body: LiveRevisionInput):
+        tenant = _ensure_sandbox_tenant()
+        rev = workflow.publish(
+            tenant.tenant_id,
+            RevisionCreate(
+                request_id=f"ui-{uuid4().hex[:12]}",
+                fix_id=body.fix_id,
+                version=body.version,
+                environment=body.environment,
+                answer=body.answer,
+                approved_by=body.approved_by,
+                evidence_refs=["ui-sandbox-approval"],
+                parent_revision_id=body.parent_revision_id,
+            ),
+        )
+        if body.auto_sync:
+            rev = workflow.sync(tenant, rev.revision_id)
+        return {"revision": rev.model_dump(), "state": _sandbox_state()}
+
+    @app.post("/api/live/revisions/{revision_id}/sync")
+    def live_sync_revision(revision_id: str):
+        tenant = _ensure_sandbox_tenant()
+        rev = workflow.sync(tenant, revision_id)
+        return {"revision": rev.model_dump(), "state": _sandbox_state()}
+
+    @app.post("/api/live/tickets")
+    def live_create_ticket(body: LiveTicketInput):
+        tenant = _ensure_sandbox_tenant()
+        try:
+            with storage.transaction(write=True) as conn:
+                conn.execute(
+                    "INSERT INTO tickets VALUES (?, ?, ?, ?, ?)",
+                    (
+                        tenant.tenant_id,
+                        body.ticket_id,
+                        body.symptoms,
+                        body.version,
+                        body.environment,
+                    ),
+                )
+        except sqlite3.IntegrityError:
+            raise HTTPException(409, "Ticket already exists") from None
+        return {"state": _sandbox_state()}
+
+    @app.get("/api/live/tickets/{ticket_id}/candidates")
+    def live_candidates(ticket_id: str):
+        tenant = _ensure_sandbox_tenant()
+        return workflow.discover(tenant, ticket_id).model_dump()
+
+    @app.post("/api/live/tickets/{ticket_id}/decide")
+    def live_decide(ticket_id: str, body: LiveDecideInput):
+        tenant = _ensure_sandbox_tenant()
+        trace = workflow.decide(
+            tenant,
+            ticket_id,
+            DecisionRequest(
+                fix_id=body.fix_id,
+                candidate={"revision_id": body.revision_id, "answer": body.answer},
+                p_correct=body.p_correct,
+                wrong_cost=body.wrong_cost,
+                review_cost=body.review_cost,
+            ),
+        )
+        return {"trace": trace.model_dump(), "state": _sandbox_state()}
+
+    @app.post("/api/live/tickets/{ticket_id}/reply")
+    def live_reply(ticket_id: str, body: LiveReplyInput):
+        tenant = _ensure_sandbox_tenant()
+        receipt = workflow.record_reply(
+            tenant.tenant_id,
+            ticket_id,
+            ReplyCreate(
+                reply_id=f"rep-{uuid4().hex[:10]}",
+                usage=body.usage,
+                trace_id=body.trace_id,
+                revision_id=body.revision_id,
+                confirmed_answer=body.confirmed_answer,
+                version=body.version,
+                environment=body.environment,
+            ),
+        )
+        return {"receipt": receipt.model_dump(), "state": _sandbox_state()}
+
+    @app.post("/api/live/quickstart")
+    def live_quickstart():
+        tenant = _ensure_sandbox_tenant()
+        state = _sandbox_state()
+        if state["revisions"]:
+            return state
+        rev = workflow.publish(
+            tenant.tenant_id,
+            RevisionCreate(
+                request_id=f"qs-rev-{uuid4().hex[:8]}",
+                fix_id="csv-export",
+                version="v2",
+                environment="cloud",
+                answer="Split large CSV exports into monthly batches to avoid timeout.",
+                approved_by="qa-engineer",
+                evidence_refs=["runbook-export-v2"],
+            ),
+        )
+        rev = workflow.sync(tenant, rev.revision_id)
+        ticket_id = "LIVE-101"
+        with storage.transaction(write=True) as conn:
+            conn.execute(
+                "INSERT OR IGNORE INTO tickets VALUES (?, ?, ?, ?, ?)",
+                (
+                    tenant.tenant_id,
+                    ticket_id,
+                    "Customer CSV export times out on cloud v2",
+                    "v2",
+                    "cloud",
+                ),
+            )
+        trace = workflow.decide(
+            tenant,
+            ticket_id,
+            DecisionRequest(
+                fix_id="csv-export",
+                candidate={"revision_id": rev.revision_id, "answer": rev.answer},
+                p_correct=0.95,
+                wrong_cost=5.0,
+                review_cost=1.0,
+            ),
+        )
+        if trace.accepted:
+            workflow.record_reply(
+                tenant.tenant_id,
+                ticket_id,
+                ReplyCreate(
+                    reply_id=f"qs-rep-{uuid4().hex[:8]}",
+                    usage="used",
+                    trace_id=trace.trace_id,
+                    revision_id=rev.revision_id,
+                    confirmed_answer=rev.answer,
+                    version="v2",
+                    environment="cloud",
+                ),
+            )
+        return _sandbox_state()
 
     app.mount(
         "/", StaticFiles(directory=ROOT / "frontend/dist", html=True, check_dir=False)
