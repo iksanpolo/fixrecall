@@ -28,8 +28,8 @@ from .contracts import (
 )
 from .meko import FakeMeko, LiveMeko, MekoError
 from .storage import Storage
+from .worker import lifespan
 from .workflow import Workflow, now, require
-
 
 bearer = HTTPBearer(auto_error=False)
 Credentials = Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]
@@ -68,7 +68,7 @@ def create_app(db_path=None, *, meko=None, admin_token=None, tenant_tokens=None)
     tokens = [*tenant_tokens.values(), *([admin_token] if admin_token else [])]
     if len(set(tokens)) != len(tokens):
         raise ValueError("Credentials must be distinct")
-    app = FastAPI(title="FixRecall", version="0.1.0")
+    app = FastAPI(title="FixRecall", version="0.1.0", lifespan=lifespan)
     app.state.db = db
     app.state.meko = meko
     app.state.workflow = workflow

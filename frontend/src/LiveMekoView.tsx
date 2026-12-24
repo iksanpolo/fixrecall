@@ -1,3 +1,4 @@
+import { type HistoryItem, AuditExport, ReviewButtons, SimulatedHook } from './SandboxAudit';
 import { useCallback, useEffect, useState } from 'react';
 
 interface LiveRevision {
@@ -51,6 +52,9 @@ interface LiveReviewCase {
 }
 
 interface SandboxState {
+  review_history: HistoryItem[];
+  decisions: Record<string, string>;
+  isolation: {own_hit: boolean; foreign_hit: boolean} | null;
   mode: 'live_meko' | 'fake_meko';
   meko_connected: boolean;
   tenant: { tenant_id: string; datapack_id: string } | null;
@@ -63,6 +67,7 @@ interface SandboxState {
 
 export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
   const [state, setState] = useState<SandboxState | null>(null);
+  const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string>('');
   const [error, setError] = useState<string>('');
@@ -90,6 +95,9 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
 
   const loadStatus = useCallback(async () => {
     if (!httpEnabled) return;
+    setBusy(true);
+    setMessage('');
+    setNotice('');
     try {
       const r = await fetch('/api/live/status', { cache: 'no-store' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -97,7 +105,10 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
       setState(data);
       setError('');
     } catch {
+      setState(null);
       setError('Live Meko sandbox API is unavailable. Start the local server with Live Meko configured.');
+    } finally {
+      setBusy(false);
     }
   }, [httpEnabled]);
 
@@ -111,7 +122,7 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
       setSelectedTicket(state.tickets[0].ticket_id);
     }
     const activeRev = state.revisions.find((r) => r.status === 'active');
-    if (activeRev && !selectedRev) {
+    if (activeRev && !state.revisions.some(r => r.revision_id === selectedRev)) {
       setSelectedRev(activeRev.revision_id);
     }
   }, [state, selectedTicket, selectedRev]);
@@ -120,6 +131,7 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
     setBusy(true);
     setError('');
     setMessage('');
+    setNotice('');
     try {
       const r = await fetch(url, {
         method: 'POST',
@@ -139,7 +151,19 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
       } else {
         await loadStatus();
       }
-      if (successText) setMessage(successText);
+      const snapshot: SandboxState = data.state ?? data;
+      const revision = url === '/api/live/quickstart'
+        ? snapshot.revisions[0]
+        : snapshot.revisions?.find(r => r.revision_id === data.revision?.revision_id);
+      if (revision && (revision.sync_status !== 'done' || revision.status !== 'active')) {
+        setNotice('Revision is ' + revision.status + '. Check sync status and refresh before using it.');
+      } else if (url === '/api/live/quickstart') {
+        if (revision && snapshot.replies.some(r => r.ticket_id === 'LIVE-101' && r.revision_id === revision.revision_id && r.usage === 'used')) {
+          setMessage('LIVE-101 used the active fix. Select it under Supersede active revision to try a correction.');
+        } else {
+          setNotice('No matching reply recorded for LIVE-101. Check the recent traces.');
+        }
+      } else if (successText) setMessage(successText);
       return data;
     } catch {
       setError('Network error reaching FixRecall backend.');
@@ -149,17 +173,13 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
     }
   }
 
-  if (!httpEnabled) {
-    return (
-      <section className="state" role="status">
-        <h2>Static preview mode</h2>
-        <p>
-          The Live Meko Hook playground requires the local FastAPI backend connected to Meko (<code>bash reproduce.sh --serve</code> with <code>FIXRECALL_MEKO_URL</code>).
-        </p>
-      </section>
-    );
-  }
-
+  if (!httpEnabled) return <SimulatedHook />;
+  if (!state) return <section className="state">
+    {error ? <><p role="alert">{error}</p><button className="action" onClick={loadStatus}>Retry</button></>
+      : <p role="status">Checking sandbox connection…</p>}
+  </section>;
+  const live = state.mode === 'live_meko';
+  const ready = !live || state.meko_connected;
   const activeRevs = state?.revisions.filter((r) => r.status === 'active') ?? [];
 
   return (
@@ -167,33 +187,31 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
       <section className="signal" aria-label="Meko hook connection status">
         <div>
           <div className="eyebrow">
-            LIVE MEKO HOOK / {state?.mode === 'live_meko' ? 'CONNECTED TO MEKO DAEMON' : 'IN-PROCESS FALLBACK'}
+            MEKO HOOK / {!live ? 'FAKE MEKO' : ready ? 'LAST PROBE SUCCEEDED' : 'LAST PROBE FAILED'}
           </div>
-          <h2>Test the real Meko MCP &amp; REST hook end-to-end</h2>
-          <p>
-            {state?.mode === 'live_meko'
-              ? 'Connected to the local live Meko daemon. Every publish, sync, search, and correction executes real MCP tools/call and REST promoted-memory revocations against a disposable local sandbox Datapack.'
-              : 'Running with FakeMeko in-process. Set FIXRECALL_MEKO_URL and FIXRECALL_MEKO_TOKEN to connect to live Meko.'}
-          </p>
+          <h2>Test the memory lifecycle</h2>
+          <p>{!live ? 'In-process simulation. No live Meko calls.'
+            : ready ? 'The last connectivity check passed. Check each revision below to verify its sync outcome.'
+            : 'Live Meko is configured but the connection could not be verified. Check the service and retry.'}</p>
           <div className="guide-hero-actions">
+            <button className="action ghost-light" disabled={busy} onClick={loadStatus}>Refresh status</button>
             <button
               type="button"
               className="action"
-              disabled={busy}
+              disabled={busy || !ready || !!state.revisions.length}
               onClick={() =>
                 postJson(
                   '/api/live/quickstart',
                   undefined,
-                  'Quickstart complete: Meko Datapack provisioned, rev-01 synced, ticket LIVE-101 accepted & replied. Now publish a correction below to see Meko REST revocation + live audit!',
                 )
               }
             >
-              {busy ? 'Running Meko calls…' : '1-Click Quickstart on Live Meko'}
+              {live ? '1-Click Quickstart on Live Meko' : 'Run simulated quickstart'}
             </button>
             <button
               type="button"
               className="action ghost-light"
-              disabled={busy}
+              disabled={busy || !ready || !!state.tenant}
               onClick={() => postJson('/api/live/provision', undefined, 'Sandbox tenant Datapack is ready.')}
             >
               Provision Datapack only
@@ -211,6 +229,19 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
         </div>
       </section>
 
+      <section className="panel padded">
+        <div className="eyebrow">Tenant isolation · {live ? 'Live sandbox' : 'Fake Meko'}</div>
+        <h2>Can another tenant retrieve this fix?</h2>
+        <p className="muted">Run Quickstart or publish an active fix first. Search for the same memory in two separate Datapacks.</p>
+        <button className="mini-btn" disabled={busy || !ready || !activeRevs.length}
+          onClick={() => postJson('/api/live/isolation')}>Test tenant isolation</button>
+        {state.isolation && !error && <p role="status">
+          <strong>{state.isolation.foreign_hit ? 'Isolation failed' : state.isolation.own_hit ? 'Isolated in this test' : 'Inconclusive'}</strong>
+          {' · '}Owner: {state.isolation.own_hit ? 'found' : 'missing'} · Other tenant: {state.isolation.foreign_hit ? 'found' : 'no match'}
+        </p>}
+      </section>
+
+      {notice && <div className="verdict-banner warn" role="status">{notice}</div>}
       {message && (
         <div className="verdict-banner good" role="status">
           <strong>Done</strong>
@@ -229,13 +260,14 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
           <div className="eyebrow">STEP A · PUBLISH OR CORRECT MEMORY IN MEKO</div>
           <h2>Publish scoped fix / correction</h2>
           <p className="muted">
-            Select an active parent revision to trigger a <strong>scoped correction</strong>: SQLite withdraws the old fix, Meko revokes the promoted row via REST <code>DELETE</code>, promotes the replacement via MCP, and immediately updates the Review Queue.
+            Select an active parent to withdraw its advice and flag earlier replies. Check the ledger to confirm the replacement became active.
+            {live && ' Live sync revokes the old promotion via REST and promotes the replacement via MCP.'}
           </p>
           <form
             className="live-form"
             onSubmit={async (e) => {
               e.preventDefault();
-              await postJson(
+              const result = await postJson(
                 '/api/live/revisions',
                 {
                   fix_id: fixId,
@@ -245,11 +277,9 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
                   parent_revision_id: parentRevId || null,
                   auto_sync: true,
                 },
-                parentRevId
-                  ? 'Scoped correction published & synced to Meko! Old promoted memory revoked and Review Queue updated.'
-                  : 'New revision published & synced to Meko Datapack!',
+                'Publication returned. Verify sync status in the revision ledger below.',
               );
-              setParentRevId('');
+              if (result) setParentRevId('');
             }}
           >
             <div className="form-row">
@@ -395,11 +425,15 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
                   setBusy(true);
                   setCandidatesNote('');
                   try {
+                    setError('');
                     const r = await fetch(`/api/live/tickets/${encodeURIComponent(selectedTicket)}/candidates`);
+                    if (!r.ok) throw new Error();
                     const d = await r.json();
                     setCandidatesNote(
                       `Meko search status: ${d.status} (${d.sources?.length ?? 0} eligible active source(s))`,
                     );
+                  } catch {
+                    setError('Candidate search failed. Check the connection and retry.');
                   } finally {
                     setBusy(false);
                   }
@@ -487,10 +521,11 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
         <section className="panel padded">
           <div className="eyebrow">LIVE EXPOSURE AUDIT ({state?.review_queue.length ?? 0})</div>
           <h2>Review queue &amp; recent traces</h2>
+          <AuditExport audit={state}/>
           {state?.review_queue.length ? (
             <ul className="live-list">
               {state.review_queue.map((c) => (
-                <li key={`${c.correction_id}-${c.ticket_id}`}>
+                <li key={`${c.correction_id}:${c.ticket_id}`}>
                   <div>
                     <code>{c.ticket_id}</code>{' '}
                     <span className={`badge ${c.classification === 'affected' ? 'warn' : 'neutral'}`}>
@@ -498,6 +533,10 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
                     </span>
                   </div>
                   <small className="muted">{c.reason.replace(/_/g, ' ')}</small>
+                  <ReviewButtons decision={state.decisions[`${c.correction_id}:${c.ticket_id}`]} busy={busy}
+                    note onDecide={(decision, reason) => postJson('/api/live/review', {
+                      ticket_id: c.ticket_id, correction_id: c.correction_id, reply_id: c.reply_id, decision, reason,
+                    })}/>
                 </li>
               ))}
             </ul>
@@ -506,6 +545,17 @@ export function LiveMekoView({ httpEnabled }: { httpEnabled: boolean }) {
               No exposure cases yet. Publish a scoped correction to an active revision that has a recorded reply to see live audit cases appear here.
             </p>
           )}
+
+          {!!state.review_history?.length && <details>
+            <summary>Review history ({state.review_history.length})</summary>
+            <ul className="live-list">
+              {state.review_history.map((entry, i) => <li key={i}>
+                <strong>{entry.ticket_id} · {entry.decision}</strong>
+                <small>{entry.actor} · {entry.created_at}</small>
+                {entry.reason}
+              </li>)}
+            </ul>
+          </details>}
 
           {!!state?.traces.length && (
             <>

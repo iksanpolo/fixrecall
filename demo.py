@@ -2,14 +2,21 @@
 
 from pathlib import Path
 import sqlite3, json, os
+from threading import Lock
 from uuid import uuid4
 from fastapi import HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
 from backend.app import create_app
-from backend.contracts import DecisionRequest, ReplyCreate, RevisionCreate, Tenant, TicketCreate
-from backend.meko import LiveMeko, MekoError
+from backend.contracts import (
+    DecisionRequest,
+    ReplyCreate,
+    RevisionCreate,
+    Tenant,
+    TicketCreate,
+)
+from backend.meko import LiveMeko, MekoError, hit_markers
 from backend.safety import audit_exposure
 from replay import fixture
 
@@ -161,6 +168,15 @@ class LiveReplyInput(BaseModel):
     environment: str | None = None
 
 
+class SandboxReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    ticket_id: str
+    correction_id: str
+    reply_id: str
+    decision: Literal["closed", "escalated"]
+    reason: str = Field(default="", max_length=500)
+
+
 def build(path="demo.sqlite"):
     if path == "demo.sqlite" and os.environ.get("FIXRECALL_DB"):
         path = os.environ["FIXRECALL_DB"]
@@ -175,37 +191,62 @@ def build(path="demo.sqlite"):
             "CREATE TABLE IF NOT EXISTS demo_reviews(ticket TEXT PRIMARY KEY, outcome TEXT,reason TEXT,revision TEXT,actor TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP)"
         )
 
-    def _get_sandbox_tenant() -> Tenant | None:
+        db.execute("""CREATE TABLE IF NOT EXISTS sandbox_reviews (
+            correction_id TEXT NOT NULL, ticket_id TEXT NOT NULL,
+            reply_id TEXT NOT NULL, decision TEXT NOT NULL, reason TEXT NOT NULL,
+            actor TEXT DEFAULT 'sandbox reviewer', created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY(correction_id,ticket_id))""")
+
+    provision_lock = Lock()
+
+    def _get_sandbox_tenant(scope=sandbox_tenant_id) -> Tenant | None:
         with storage.transaction() as conn:
             row = conn.execute(
-                "SELECT * FROM tenants WHERE tenant_id=?", (sandbox_tenant_id,)
+                "SELECT * FROM tenants WHERE tenant_id=?", (scope,)
             ).fetchone()
         return Tenant(**row) if row is not None else None
 
-    def _ensure_sandbox_tenant() -> Tenant:
-        existing = _get_sandbox_tenant()
+    def _ensure_sandbox_tenant(scope=sandbox_tenant_id) -> Tenant:
+        with provision_lock:
+            return _provision(scope)
+
+    def _provision(scope):
+        existing = _get_sandbox_tenant(scope)
         if existing is not None:
             return existing
         try:
-            pack = meko.create_datapack(f"{sandbox_tenant_id}-{uuid4().hex[:8]}")
+            pack = meko.create_datapack(f"{scope}-{uuid4().hex[:8]}")
         except MekoError:
             raise HTTPException(503, "Meko datapack provisioning unavailable") from None
         with storage.transaction(write=True) as conn:
-            conn.execute(
-                "INSERT OR IGNORE INTO tenants VALUES (?, ?)", (sandbox_tenant_id, pack)
-            )
+            conn.execute("INSERT OR IGNORE INTO tenants VALUES (?, ?)", (scope, pack))
             row = conn.execute(
-                "SELECT * FROM tenants WHERE tenant_id=?", (sandbox_tenant_id,)
+                "SELECT * FROM tenants WHERE tenant_id=?", (scope,)
             ).fetchone()
         return Tenant(**row)
 
     def _sandbox_state():
         tenant = _get_sandbox_tenant()
         is_live = isinstance(meko, LiveMeko)
+        connected = is_live and meko.probe()
+        with storage.transaction() as conn:
+            history = [
+                dict(r)
+                for r in conn.execute("SELECT * FROM sandbox_reviews ORDER BY rowid")
+            ]
+        details = dict(
+            meko_connected=connected,
+            isolation=None,
+            review_history=history,
+            decisions={
+                r["correction_id"] + ":" + r["ticket_id"]: r["decision"]
+                for r in history
+            },
+        )
         if tenant is None:
             return {
                 "mode": "live_meko" if is_live else "fake_meko",
-                "meko_connected": is_live,
+                **details,
                 "tenant": None,
                 "revisions": [],
                 "tickets": [],
@@ -249,7 +290,7 @@ def build(path="demo.sqlite"):
             ]
         return {
             "mode": "live_meko" if is_live else "fake_meko",
-            "meko_connected": is_live,
+            **details,
             "tenant": tenant.model_dump(),
             "revisions": revs,
             "tickets": tickets,
@@ -294,6 +335,50 @@ def build(path="demo.sqlite"):
     @app.get("/api/live/status")
     def live_status():
         return _sandbox_state()
+
+    @app.post("/api/live/review")
+    def live_review(body: SandboxReview):
+        with storage.transaction(write=True) as conn:
+            case = (body.correction_id, body.ticket_id, body.reply_id)
+            if not conn.execute(
+                """SELECT 1 FROM review_cases WHERE tenant_id=?
+                AND correction_id=? AND ticket_id=? AND reply_id=?""",
+                (sandbox_tenant_id, *case),
+            ).fetchone():
+                raise HTTPException(404, "Unknown sandbox case")
+            if not conn.execute(
+                """INSERT OR IGNORE INTO sandbox_reviews
+                (correction_id,ticket_id,reply_id,decision,reason) VALUES(?,?,?,?,?)""",
+                (*case, body.decision, body.reason.strip()),
+            ).rowcount:
+                raise HTTPException(409, "Case already reviewed")
+        return _sandbox_state()
+
+    @app.post("/api/live/isolation")
+    def live_isolation():
+        state = _sandbox_state()
+        rev = next((r for r in state["revisions"] if r["status"] == "active"), None)
+        if not rev:
+            raise HTTPException(409, "Sync a revision first")
+        peer = _ensure_sandbox_tenant("sandbox-peer")
+        own = state["tenant"]["datapack_id"]
+        if peer.datapack_id == own:
+            raise HTTPException(503, "Distinct sandbox packs required")
+
+        def contains(pack, knowledge_only):
+            result = meko.search(pack, meko.conversation(pack), rev["answer"])
+            return rev["revision_id"] in hit_markers(
+                result, knowledge_only=knowledge_only
+            )
+
+        try:
+            state["isolation"] = dict(
+                own_hit=contains(own, True),
+                foreign_hit=contains(peer.datapack_id, False),
+            )
+        except MekoError:
+            raise HTTPException(503, "Isolation check unavailable") from None
+        return state
 
     @app.post("/api/live/provision")
     def live_provision():

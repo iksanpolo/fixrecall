@@ -209,3 +209,70 @@ def test_live_sandbox_bridge(tmp_path):
     assert len(corr["state"]["review_queue"]) == 1
     assert corr["state"]["review_queue"][0]["classification"] == "affected"
 
+
+def test_probe_rejects_missing_tools_wrong_id_and_transport_errors(monkeypatch):
+    from backend.meko import LiveMeko, MekoError
+
+    adapter = LiveMeko("http://localhost", "test-only")
+    tools = [
+        {"name": name}
+        for name in (
+            "conversation_create",
+            "datapack_create",
+            "memory_add",
+            "memory_promote",
+            "context_search",
+        )
+    ]
+
+    def reply(method, path, payload):
+        assert method == "POST" and path == "/mcp" and payload["method"] == "tools/list"
+        return {"id": payload["id"], "result": {"tools": tools}}
+
+    monkeypatch.setattr(adapter, "_request", reply)
+    assert adapter.probe()
+    monkeypatch.setattr(adapter, "_request", lambda *a: dict(reply(*a), id="wrong"))
+    assert not adapter.probe()
+    monkeypatch.setattr(adapter, "_request", reply)
+    tools.pop()
+    assert not adapter.probe()
+
+    def offline(*args):
+        raise MekoError("offline")
+
+    monkeypatch.setattr(adapter, "_request", offline)
+    assert not adapter.probe()
+
+
+@pytest.mark.parametrize("decision", ["closed", "escalated"])
+def test_sandbox_case_readback_and_isolation(tmp_path, decision):
+    path = tmp_path / "sandbox.sqlite"
+    client = TestClient(build(path))
+    assert client.post("/api/live/isolation").status_code == 409
+    old = client.post("/api/live/quickstart").json()["revisions"][0]
+    assert client.post("/api/live/isolation").json()["isolation"] == {
+        "own_hit": True,
+        "foreign_hit": False,
+    }
+    (case,) = client.post(
+        "/api/live/revisions",
+        json={
+            "fix_id": "csv-export",
+            "version": "v2",
+            "environment": "cloud",
+            "answer": "Use a background job",
+            "parent_revision_id": old["revision_id"],
+        },
+    ).json()["state"]["review_queue"]
+    ids = {k: case[k] for k in ("correction_id", "ticket_id", "reply_id")}
+    body = dict(**ids, decision=decision, reason="Checked scope")
+    url = "/api/live/review"
+    assert client.post(url, json=dict(body, reply_id="other")).status_code == 404
+    assert client.post(url, json=body).status_code == 200
+    assert client.post(url, json=body).status_code == 409
+    state = TestClient(build(path)).get("/api/live/status").json()
+    assert state["decisions"] == {
+        case["correction_id"] + ":" + case["ticket_id"]: decision
+    }
+    assert state["review_history"][0]["reason"] == "Checked scope"
+    assert not state["meko_connected"]

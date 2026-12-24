@@ -7,16 +7,16 @@ from uuid import uuid4
 from fastapi import HTTPException
 
 from .contracts import (
-    Tenant,
     CandidateSearch,
     CandidateSource,
     DecisionTrace,
     MemoryRevision,
     ReplyCreate,
     ReplyReceipt,
+    Tenant,
 )
 from .meko import MekoError, hit_markers, marker
-from .safety import CheckedSource, AnswerDecision, audit_exposure, reject_answer
+from .safety import AnswerDecision, CheckedSource, audit_exposure, reject_answer
 
 
 def now():
@@ -43,7 +43,7 @@ def _revision(db, tenant_id, revision_id):
     return require(
         db.execute(
             """SELECT r.*, o.state AS sync_status, o.step AS sync_step,
-                                        o.conversation_id, o.attempt_id
+                                        o.conversation_id, o.attempt_id, o.updated_at
                                  FROM revisions r JOIN outbox o USING (tenant_id, revision_id)
                                  WHERE r.tenant_id=? AND r.revision_id=?""",
             (tenant_id, revision_id),
@@ -200,7 +200,7 @@ class Workflow:
                 ),
             )
 
-    def sync(self, tenant, revision_id):
+    def sync(self, tenant, revision_id, *, expected_update=None):
         """Claim, execute outside SQL, then checkpoint. Never replay uncertain writes."""
         tenant_id, pack = tenant.tenant_id, tenant.datapack_id
         scope = (tenant_id, revision_id)
@@ -210,6 +210,10 @@ class Workflow:
                 step, state = row["sync_step"], row["sync_status"]
                 if state not in ("queued", "waiting"):
                     return _public(row)
+                # Ignore stale worker snapshots after a manual sync or another claim.
+                if expected_update is not None and expected_update != row["updated_at"]:
+                    return _public(row)
+                expected_update = None
                 parent = (
                     _revision(db, tenant_id, row["parent_revision_id"])
                     if row["parent_revision_id"]
@@ -223,7 +227,13 @@ class Workflow:
                 )
             conv, memory = row["conversation_id"], row["memory_id"]
             next_step, next_state = step, "queued"
+            # A failed read-only preflight is safe to retry. Once a write starts
+            # any ambiguous response requires manual reconciliation.
+            checking = step != "verify" and hasattr(self.meko, "probe")
             try:
+                if checking and not self.meko.probe():
+                    raise MekoError("Meko unavailable before write")
+                checking = False
                 if step == "revoke":
                     if parent is None or not parent["memory_id"]:
                         raise MekoError("Missing parent memory ID")
@@ -263,13 +273,26 @@ class Workflow:
                     else:
                         next_state = "waiting"
             except MekoError:
-                next_state = "waiting" if step == "verify" else "blocked"
+                next_state = "waiting" if checking or step == "verify" else "blocked"
             with self.storage.transaction(write=True) as db:
                 changed = db.execute(
                     """UPDATE outbox SET state=?, step=?, conversation_id=?, updated_at=?
                                         WHERE tenant_id=? AND revision_id=? AND attempt_id=? AND state='running' """,
                     (next_state, next_step, conv, now(), *scope, attempt),
                 ).rowcount
+                if changed == 1:
+                    if next_state == "waiting":
+                        db.execute(
+                            """INSERT INTO sync_backoff VALUES (?, ?, 2)
+                               ON CONFLICT (tenant_id, revision_id) DO UPDATE SET
+                               delay_seconds=min(60, delay_seconds * 2)""",
+                            scope,
+                        )
+                    else:
+                        db.execute(
+                            "DELETE FROM sync_backoff WHERE tenant_id=? AND revision_id=?",
+                            scope,
+                        )
                 if changed == 1 and (memory is not None or next_state == "done"):
                     db.execute(
                         """UPDATE revisions SET memory_id=?, status=?

@@ -11,3 +11,14 @@
 | 4:05–4:30 | Return to the map | Ask the viewer to identify one excluded ticket and explain why. The next test needs unseen SaaS cases, real review effort and evidence of how often the system should defer. |
 
 Use a fresh demo database for a new presentation. If live checks fail, show the saved replay with its label and disclose the failed check.
+
+## Two more screens to explore
+
+1. Open **How It Works & Math**. Move the probability slider and compare the expected cost of a wrong answer with the cost of review. The examples explain a rule. They do not measure a real customer's probability.
+2. Open **Live Meko Hook** on [GitHub Pages](https://iksanpolo.github.io/fixrecall/). Publish the example, replace it, then close or escalate SIM-101. Download JSON and CSV before leaving. This exercise runs entirely in the browser.
+
+## Private sandbox with live Meko
+
+Use a fresh test database. Refresh status and check for a successful probe. Run Quickstart and confirm an active revision and a recorded reply. Test tenant isolation. Expect an owner hit and no peer hit for that revision. A missing owner hit makes the test inconclusive.
+
+Select that revision as the parent in Step A. Keep csv-export, v2 and cloud. Enter “Enable background exports for Cloud v2” and publish. Refresh until the replacement is active. Check that LIVE-101 is affected, add a synthetic note and choose Close review or Escalate. Reload to verify the decision persists. Both actions record a final local decision and send no messages. Run isolation again before exporting to include the latest check in JSON. CSV contains the case rows. Keep notes free of personal data.

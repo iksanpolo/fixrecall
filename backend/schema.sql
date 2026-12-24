@@ -51,6 +51,17 @@ CREATE TABLE IF NOT EXISTS outbox (
     FOREIGN KEY (tenant_id, revision_id) REFERENCES revisions(tenant_id, revision_id)
 );
 
+CREATE INDEX IF NOT EXISTS due_outbox ON outbox (updated_at)
+    WHERE state IN ('queued','waiting');
+
+CREATE TABLE IF NOT EXISTS sync_backoff (
+    tenant_id TEXT NOT NULL,
+    revision_id TEXT NOT NULL,
+    delay_seconds INTEGER NOT NULL CHECK (delay_seconds BETWEEN 2 AND 60),
+    PRIMARY KEY (tenant_id, revision_id),
+    FOREIGN KEY (tenant_id, revision_id) REFERENCES outbox(tenant_id, revision_id)
+);
+
 CREATE TABLE IF NOT EXISTS traces (
     tenant_id TEXT NOT NULL,
     trace_id TEXT NOT NULL,

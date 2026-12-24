@@ -12,7 +12,7 @@ const pages = {
   review: {name:'Correction Review', icon:'review', sector:'REVISION', description:'Review the change, its approval evidence, and where the replacement applies.'},
   impact: {name:'Resolution Impact Map', icon:'impact', sector:'HISTORICAL AUDIT', description:'Separate confirmed exposure from evidence gaps, excluded controls, and later replies.'},
   guide: {name:'How It Works & Math', icon:'guide', sector:'EXPLAINER & MATH', description:'Animated plain-language walkthrough of FixRecall, the live Meko memory hook, and the four mathematical safeguards.'},
-  live: {name:'Live Meko Hook', icon:'live', sector:'LIVE SANDBOX', description:'Run real MCP and REST calls against the local Meko daemon: provision Datapacks, sync fixes, test the math gate, and revoke stale memories.'},
+  live: {name:'Live Meko Hook', icon:'live', sector:'SANDBOX', description:'Follow a fix from publication to correction, then review the earlier reply. Use fictional data only.'},
 } as const;
 type Page = keyof typeof pages;
 type Result = {source: FixRecallClient; attempt: number} & ({kind:'ready'; snapshot: Snapshot} | {kind:'error'});
@@ -62,7 +62,10 @@ export function App({client}: {client?: FixRecallClient}) {
       <div className="side-foot"><span className="status-dot" aria-hidden="true"/> Local workspace<br/><small>CONTEXTCON / FIXRECALL</small></div>
     </aside>
     <div className="workspace">
-      <header className="topbar"><div className="tenant"><span className="tenant-mark" aria-hidden="true">{snapshot?.tenant.name.charAt(0) ?? '–'}</span><div><strong>{snapshot?.tenant.name ?? 'Workspace'}</strong><small>{snapshot?.tenant.id ?? 'No snapshot loaded'}</small></div></div><div className="top-actions">{demo ? <><span className="demo-label"><span className="status-dot" aria-hidden="true"/> Synthetic demo</span><label className="scenario">Scenario <select value={scenario} onChange={e => {setTicket(''); setScenario(e.target.value as Scenario);}}><option value="demo">Export case</option><option value="empty">Empty tenant</option><option value="error">Load failure</option></select></label></> : <span className="demo-label">Saved replay</span>}</div></header>
+      <header className="topbar">{page === 'live' ? <>
+        <strong>{http ? 'Shared local sandbox' : 'Browser simulation'}</strong>
+        <span className="demo-label">{http ? 'Synthetic records' : 'No Meko connection'}</span>
+      </> : <><div className="tenant"><span className="tenant-mark" aria-hidden="true">{snapshot?.tenant.name.charAt(0) ?? '–'}</span><div><strong>{snapshot?.tenant.name ?? 'Workspace'}</strong><small>{snapshot?.tenant.id ?? 'No snapshot loaded'}</small></div></div><div className="top-actions">{demo ? <><span className="demo-label"><span className="status-dot" aria-hidden="true"/> Synthetic demo</span><label className="scenario">Scenario <select value={scenario} onChange={e => {setTicket(''); setScenario(e.target.value as Scenario);}}><option value="demo">Export case</option><option value="empty">Empty tenant</option><option value="error">Load failure</option></select></label></> : <span className="demo-label">Saved replay</span>}</div></>}</header>
       <main id="main" tabIndex={-1}>
         <div className="page-intro"><div className="eyebrow">FIXRECALL / {pages[page].sector}</div><h1 ref={heading} tabIndex={-1}>{pages[page].name}</h1><p>{pages[page].description}</p></div>
         {page === 'guide' ? <Guide onOpenLive={() => navigate('live')}/> : page === 'live' ? <LiveMekoView httpEnabled={http}/> : !active ? <State title="Loading workspace" kind="loading">Fetching the tenant snapshot.</State> : active.kind === 'error' ? <State title="Workspace unavailable" kind="error"><p>FixRecall could not load the snapshot. No ticket or correction data is being shown.</p><button className="action" type="button" onClick={() => retry(n => n+1)}>Retry</button></State> : snapshot && <>

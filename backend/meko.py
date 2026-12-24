@@ -184,6 +184,31 @@ class LiveMeko(_Visibility):
         except (URLError, OSError, ValueError) as exc:
             raise MekoError("Meko request failed") from exc
 
+    def probe(self) -> bool:
+        """Check the MCP catalog without creating sessions or changing memory."""
+        call_id = uuid4().hex
+        try:
+            body = self._request(
+                "POST",
+                "/mcp",
+                {"jsonrpc": "2.0", "id": call_id, "method": "tools/list", "params": {}},
+            )
+            names = {item["name"] for item in body["result"]["tools"]}
+            return (
+                body.get("id") == call_id
+                and "error" not in body
+                and {
+                    "conversation_create",
+                    "datapack_create",
+                    "memory_add",
+                    "memory_promote",
+                    "context_search",
+                }
+                <= names
+            )
+        except (MekoError, KeyError, TypeError):
+            return False
+
     def _call(self, tool, **arguments):
         call_id = uuid4().hex
         body = self._request(
